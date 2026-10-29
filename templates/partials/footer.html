@@ -1,0 +1,87 @@
+{% load static i18n_extras %}
+{% current_lang as lang %}
+<footer class="site-footer mt-5">
+    <div class="container">
+        <div class="row gy-4 pt-5 pb-4">
+
+            <div class="col-lg-4 col-md-6">
+                {% if site_settings and site_settings.logo_dark %}
+                    <img src="{{ site_settings.logo_dark.url }}"
+                         alt="{{ site_settings.site_name }}"
+                         style="height: 45px; width: auto;"
+                         class="mb-3" />
+                {% else %}
+                    <img src="{% static 'assets/images/logo-white.svg' %}"
+                         alt="Referans"
+                         style="height: 45px; width: auto;"
+                         class="mb-3" />
+                {% endif %}
+                <p class="footer-text mt-2">
+                    {% if site_settings %}
+                        {% tf site_settings "site_description" %}
+                    {% elif lang == "en" %}
+                        Referans Pharmaceutical Company — a reliable supplier of quality pharmaceutical products.
+                    {% else %}
+                        Referans — надёжный поставщик качественных фармацевтических препаратов с 2003 года.
+                    {% endif %}
+                </p>
+            </div>
+
+            <div class="col-lg-2 col-md-6">
+                <h6 class="footer-heading">{% if lang == "en" %}Links{% else %}Навигация{% endif %}</h6>
+                <ul class="list-unstyled footer-links">
+                    <li><a href="{% page_url 'home' %}">{% if lang == "en" %}Home{% else %}Главная{% endif %}</a></li>
+                    <li><a href="{% page_url 'about' %}">{% if lang == "en" %}About Us{% else %}О компании{% endif %}</a></li>
+                    <li><a href="{% page_url 'products' %}">{% if lang == "en" %}Products{% else %}Продукты{% endif %}</a></li>
+                    <li><a href="{% page_url 'team' %}">{% if lang == "en" %}Team{% else %}Команда{% endif %}</a></li>
+                    <li><a href="{% page_url 'contact' %}">{% if lang == "en" %}Contact{% else %}Контакты{% endif %}</a></li>
+                </ul>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <h6 class="footer-heading">{% if lang == "en" %}Contacts{% else %}Контакты{% endif %}</h6>
+                <ul class="list-unstyled footer-contact-list">
+                    {% if footer_contact %}
+                        <li>
+                            <i class="fa-solid fa-location-dot"></i>
+                            {% tf footer_contact "address" %}
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-phone"></i>
+                            <a href="tel:{{ footer_contact.phone }}">{{ footer_contact.phone }}</a>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-envelope"></i>
+                            <a href="mailto:{{ footer_contact.email }}">{{ footer_contact.email }}</a>
+                        </li>
+                    {% else %}
+                        <li><i class="fa-solid fa-phone"></i> +994 12 555 01 01</li>
+                        <li><i class="fa-solid fa-envelope"></i> info@referans.az</li>
+                    {% endif %}
+                </ul>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <h6 class="footer-heading">{% if lang == "en" %}Working Hours{% else %}Режим работы{% endif %}</h6>
+                <p class="footer-text">
+                    {% if footer_contact %}
+                        {% tf footer_contact "working_hours" as wh %}
+                        {{ wh|linebreaksbr }}
+                    {% elif lang == "en" %}
+                        Mon – Fri: 09:00 – 18:00<br>Sat: 09:00 – 14:00
+                    {% else %}
+                        Пн – Пт: 09:00 – 18:00<br>Сб: 09:00 – 14:00
+                    {% endif %}
+                </p>
+            </div>
+
+        </div>
+
+        <hr class="footer-hr" />
+
+        <div class="text-center footer-copy pb-4">
+            &copy; {% now "Y" %} Referans.
+            {% if lang == "en" %}All rights reserved.{% else %}Все права защищены.{% endif %}
+        </div>
+    </div>
+</footer>

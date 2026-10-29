@@ -1,0 +1,150 @@
+﻿{% extends "base.html" %}
+{% load static i18n_extras product_tags %}
+
+{% current_lang as lang %}
+
+{% block meta_title %}
+    {% current_lang as lang %}
+    {% if product.meta_title %}{{ product.meta_title }}{% else %}{% tf product "name" %} | Referans{% endif %}
+{% endblock %}
+{% block meta_description %}{% if product.meta_description %}{{ product.meta_description }}{% endif %}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'assets/css/product-detail-enhanced.css' %}">
+{% endblock %}
+
+{% block content %}
+
+{% current_lang as lang %}
+
+{% include "partials/page_hero.html" with title=product.name breadcrumbs=breadcrumbs_product product=product %}
+
+<section class="product-detail section-pad">
+    <div class="container">
+        <div class="row g-5 align-items-start">
+
+            <div class="col-lg-5">
+                <div class="product-image-wrapper">
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}"
+                             alt="{% tf product 'name' %}"
+                             class="product-detail-image" />
+                    {% else %}
+                        <div class="product-image-placeholder">
+                            <i class="fa-solid fa-pills"></i>
+                        </div>
+                    {% endif %}
+                    {% if product.prescription_required %}
+                        <span class="product-rx-badge">Rx</span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="col-lg-7">
+                {% if product.category %}
+                    <span class="product-category-badge">
+                        {% if product.category.icon %}<i class="{{ product.category.icon }} me-2"></i>{% endif %}
+                        {% tf product.category "name" %}
+                    </span>
+                {% endif %}
+
+                <h1 class="product-title">{% tf product "name" %}</h1>
+
+                {% tf product "short_description" as short_desc %}
+                {% if short_desc %}
+                    <p class="product-lead">{{ short_desc }}</p>
+                {% endif %}
+
+                <div class="product-info-table">
+                    {% if product.active_ingredient %}
+                    <div class="info-row">
+                        <div class="info-label">
+                            <i class="fa-solid fa-flask-vial"></i>
+                            <span>{% if lang == "en" %}Active Ingredient{% else %}Действующее вещество{% endif %}</span>
+                        </div>
+                        <div class="info-value">{{ product.active_ingredient }}</div>
+                    </div>
+                    {% endif %}
+
+                    {% if product.dosage_form %}
+                    <div class="info-row">
+                        <div class="info-label">
+                            <i class="fa-solid fa-capsules"></i>
+                            <span>{% if lang == "en" %}Dosage Form{% else %}Форма выпуска{% endif %}</span>
+                        </div>
+                        <div class="info-value">{{ product.dosage_form }}</div>
+                    </div>
+                    {% endif %}
+
+                    {% if product.manufacturer %}
+                    <div class="info-row">
+                        <div class="info-label">
+                            <i class="fa-solid fa-building"></i>
+                            <span>{% if lang == "en" %}Manufacturer{% else %}Производитель{% endif %}</span>
+                        </div>
+                        <div class="info-value">{{ product.manufacturer }}</div>
+                    </div>
+                    {% endif %}
+
+                    {% if product.registration_number %}
+                    <div class="info-row">
+                        <div class="info-label">
+                            <i class="fa-solid fa-id-card"></i>
+                            <span>{% if lang == "en" %}Registration No.{% else %}Регистрационный номер{% endif %}</span>
+                        </div>
+                        <div class="info-value">{{ product.registration_number }}</div>
+                    </div>
+                    {% endif %}
+
+                    <div class="info-row">
+                        <div class="info-label">
+                            <i class="fa-solid fa-prescription"></i>
+                            <span>{% if lang == "en" %}Prescription{% else %}Рецепт{% endif %}</span>
+                        </div>
+                        <div class="info-value">
+                            {% if product.prescription_required %}
+                                <span class="badge-required">{% if lang == "en" %}Required{% else %}Требуется{% endif %}</span>
+                            {% else %}
+                                <span class="badge-not-required">{% if lang == "en" %}Not Required{% else %}Не требуется{% endif %}</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-actions">
+                    <a href="{% url 'contact:index' %}" class="btn-contact-primary">
+                        <i class="fa-solid fa-phone"></i>
+                        <span>{% if lang == "en" %}Contact Us{% else %}Связаться с нами{% endif %}</span>
+                    </a>
+                    <a href="{{ url_products }}" class="btn-back-secondary">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>{% if lang == "en" %}Go Back{% else %}Назад{% endif %}</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        {% tf product "description" as full_desc %}
+        {% if full_desc %}
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="product-description-card">
+                    <h4 class="description-title">
+                        <i class="fa-solid fa-file-lines me-2"></i>
+                        {% if lang == "en" %}Full Description{% else %}Подробное описание{% endif %}
+                    </h4>
+                    <div class="description-content">{{ full_desc|linebreaks }}</div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'assets/js/product-detail-enhanced.js' %}"></script>
+<script src="{% static 'assets/js/micro-interactions.js' %}"></script>
+{% endblock %}

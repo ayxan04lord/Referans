@@ -1,0 +1,97 @@
+﻿{% extends "base.html" %}
+{% load static i18n_extras %}
+
+{% block meta_title %}{% current_lang as lang %}{% if lang == "en" %}Our Team | Referans{% else %}Команда | Referans{% endif %}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'assets/css/team-enhanced.css' %}">
+{% endblock %}
+
+{% block content %}
+{% current_lang as lang %}
+
+{% if lang == "en" %}
+    {% include "partials/page_hero.html" with title="Our Team" breadcrumbs=breadcrumbs_team %}
+{% else %}
+    {% include "partials/page_hero.html" with title="Команда" breadcrumbs=breadcrumbs_team %}
+{% endif %}
+
+<section class="team-page">
+    <div class="container">
+
+        {% if members %}
+        <div class="team-grid">
+            {% for member in members %}
+            {% if member.is_active %}
+            <div class="team-card-wrap">
+                <div class="team-card">
+                    <div class="team-card-photo-wrap">
+                        {% if member.photo %}
+                            <img src="{{ member.photo.url }}" alt="{% tf member "full_name" %}" class="team-card-photo" />
+                        {% else %}
+                            <div class="team-card-photo-placeholder"><i class="fa-solid fa-user"></i></div>
+                        {% endif %}
+                        <div class="team-card-photo-ring"></div>
+                    </div>
+                    <div class="team-card-body">
+                        <h5 class="team-card-name">{% tf member "full_name" %}</h5>
+                        <p class="team-card-position">{% tf member "position" %}</p>
+
+                        {% tf member "bio" as member_bio %}
+                        {% if member_bio %}
+                        <p class="team-card-bio">{{ member_bio|truncatewords:18 }}</p>
+                        {% endif %}
+
+                        <div class="team-card-divider"></div>
+
+                        <div class="team-card-contacts">
+                            {% if member.email %}
+                            <a href="mailto:{{ member.email }}" class="team-contact-link" aria-label="Email">
+                                <i class="fa-solid fa-envelope"></i>
+                                <span>{{ member.email }}</span>
+                            </a>
+                            {% endif %}
+                            {% if member.phone %}
+                            <a href="tel:{{ member.phone }}" class="team-contact-link" aria-label="Phone">
+                                <i class="fa-solid fa-phone"></i>
+                                <span>{{ member.phone }}</span>
+                            </a>
+                            {% endif %}
+                        </div>
+
+                        {% if member.linkedin or member.facebook %}
+                        <div class="team-card-socials">
+                            {% if member.linkedin %}
+                            <a href="{{ member.linkedin }}" target="_blank" rel="noopener" class="team-social-btn" aria-label="LinkedIn">
+                                <i class="fa-brands fa-linkedin-in"></i>
+                            </a>
+                            {% endif %}
+                            {% if member.facebook %}
+                            <a href="{{ member.facebook }}" target="_blank" rel="noopener" class="team-social-btn" aria-label="Facebook">
+                                <i class="fa-brands fa-facebook-f"></i>
+                            </a>
+                            {% endif %}
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+            {% endfor %}
+        </div>
+
+        {% else %}
+        <div class="team-empty">
+            <i class="fa-solid fa-users-slash"></i>
+            <p>{% if lang == "en" %}No team members available.{% else %}Сотрудники не найдены.{% endif %}</p>
+        </div>
+        {% endif %}
+
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'assets/js/team-enhanced.js' %}"></script>
+{% endblock %}

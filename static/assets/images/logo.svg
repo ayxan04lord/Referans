@@ -1,0 +1,11 @@
+<svg width="180" height="50" viewBox="0 0 180 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Иконка медицины -->
+  <rect x="2" y="2" width="46" height="46" rx="10" fill="#1a6fc4"/>
+  <path d="M25 12v26M12 25h26" stroke="white" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="25" cy="25" r="15" stroke="white" stroke-width="2" fill="none"/>
+  
+  <!-- Текст REFERANS -->
+  <text x="58" y="32" font-family="'Inter', Arial, sans-serif" font-size="22" font-weight="700" fill="#1e2d3d">
+    REFERANS
+  </text>
+</svg>

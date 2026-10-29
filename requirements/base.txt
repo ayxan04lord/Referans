@@ -1,0 +1,5 @@
+Django==4.2.13
+Pillow==11.2.1
+django-environ==0.11.2
+python-decouple==3.8
+requests==2.32.3

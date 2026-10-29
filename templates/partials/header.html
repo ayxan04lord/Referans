@@ -1,0 +1,105 @@
+{% load static i18n_extras %}
+{% current_lang as lang %}
+<header class="site-header">
+    <nav class="navbar navbar-expand-lg navbar-light bg-white">
+        <div class="container">
+
+            <a class="navbar-brand" href="{% url 'home:index' %}">
+                {% if site_settings and site_settings.logo %}
+                    <img src="{{ site_settings.logo.url }}"
+                         alt="{{ site_settings.site_name }}"
+                         class="navbar-logo"
+                         style="height: 45px; width: auto;" />
+                {% else %}
+                    <img src="{% static 'assets/images/logo.svg' %}"
+                         alt="Referans"
+                         class="navbar-logo"
+                         style="height: 45px; width: auto;" />
+                {% endif %}
+            </a>
+
+            <button class="navbar-toggler border-0" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#mainNav"
+                    aria-controls="mainNav"
+                    aria-expanded="false"
+                    aria-label="Открыть меню">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.namespace == 'home' %}active{% endif %}"
+                           href="{% page_url 'home' %}">{% if lang == "en" %}Home{% else %}Главная{% endif %}</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.namespace in 'about about_ru about_en' %}active{% endif %}"
+                           href="{% page_url 'about' %}">{% if lang == "en" %}About Us{% else %}О компании{% endif %}</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.namespace in 'products products_ru products_en' %}active{% endif %}"
+                           href="{% page_url 'products' %}">{% if lang == "en" %}Products{% else %}Продукты{% endif %}</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.namespace in 'team team_ru team_en' %}active{% endif %}"
+                           href="{% page_url 'team' %}">{% if lang == "en" %}Team{% else %}Команда{% endif %}</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.namespace in 'contact contact_ru contact_en' %}active{% endif %}"
+                           href="{% page_url 'contact' %}">{% if lang == "en" %}Contact{% else %}Контакты{% endif %}</a>
+                    </li>
+
+                    <li class="nav-item d-none d-lg-block">
+                        <span class="navbar-divider"></span>
+                    </li>
+
+                    {# ── Языковой переключатель ── #}
+                    <li class="nav-item dropdown lang-switcher">
+                        <button class="btn btn-link nav-link dropdown-toggle d-flex align-items-center gap-1"
+                                type="button"
+                                id="languageDropdown"
+                                data-bs-toggle="dropdown"
+                                data-bs-auto-close="true"
+                                aria-expanded="false"
+                                title="{% if lang == 'en' %}Select language{% else %}Выбрать язык{% endif %}">
+                            <i class="fa-solid fa-globe"></i>
+                            <span class="current-lang">{{ lang|upper }}</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end language-dropdown" aria-labelledby="languageDropdown">
+                            <li>
+                                <a class="dropdown-item language-option {% if lang == 'ru' %}active{% endif %}"
+                                   href="{% url 'set_language' %}?lang=ru&next={% if product_url_ru %}{{ product_url_ru|urlencode }}{% else %}{{ request.get_full_path|urlencode }}{% endif %}">
+                                    <span class="flag-icon">🇷🇺</span>
+                                    <span>Русский</span>
+                                    {% if lang == "ru" %}<i class="fa-solid fa-check ms-auto text-primary"></i>{% endif %}
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item language-option {% if lang == 'en' %}active{% endif %}"
+                                   href="{% url 'set_language' %}?lang=en&next={% if product_url_en %}{{ product_url_en|urlencode }}{% else %}{{ request.get_full_path|urlencode }}{% endif %}">
+                                    <span class="flag-icon">🇬🇧</span>
+                                    <span>English</span>
+                                    {% if lang == "en" %}<i class="fa-solid fa-check ms-auto text-primary"></i>{% endif %}
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    {# Переключатель темы #}
+                    <li class="nav-item">
+                        <button class="btn btn-link nav-link theme-toggle"
+                                type="button"
+                                id="themeToggle"
+                                title="{% if lang == 'en' %}Toggle theme{% else %}Сменить тему{% endif %}"
+                                aria-label="Toggle theme">
+                            <i class="fa-solid fa-circle-half-stroke"></i>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </nav>
+</header>
+

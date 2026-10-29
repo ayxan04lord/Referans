@@ -1,0 +1,14 @@
+{#
+  Bölmə-səviyyəli SEO partial.
+  İstifadə: {% include "partials/seo.html" with obj=page %}
+  obj modeli SEOMixin-dən miras almalıdır.
+#}
+{% if obj.meta_title %}
+    <title>{{ obj.meta_title }} | Referans</title>
+{% endif %}
+{% if obj.meta_description %}
+    <meta name="description" content="{{ obj.meta_description }}" />
+{% endif %}
+{% if obj.meta_keywords %}
+    <meta name="keywords" content="{{ obj.meta_keywords }}" />
+{% endif %}

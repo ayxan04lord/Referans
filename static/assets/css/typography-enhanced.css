@@ -1,0 +1,402 @@
+/* ═══════════════════════════════════════════════════════════════
+   ENHANCED TYPOGRAPHY & READABILITY
+   Улучшенная типографика и читаемость текста
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Улучшенная читаемость текста ────────────────────────────── */
+.about-body p {
+    font-size: 1.05rem;
+    line-height: 1.85;
+    color: #4a5568;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.01em;
+    font-weight: 400;
+    text-align: justify;
+    hyphens: auto;
+}
+
+/* Первый параграф с drop cap (буквица) */
+.about-body p:first-of-type::first-letter {
+    font-size: 3.5em;
+    font-weight: 800;
+    line-height: 0.85;
+    float: left;
+    margin: 0.1em 0.1em 0 0;
+    color: var(--primary);
+    font-family: Georgia, serif;
+}
+
+/* Выделение важного текста */
+.about-body strong,
+.about-body b {
+    font-weight: 700;
+    color: var(--text);
+    background: linear-gradient(180deg, transparent 60%, rgba(26, 111, 196, 0.15) 60%);
+    padding: 0 4px;
+}
+
+/* Улучшенные списки */
+.about-body ul,
+.about-body ol {
+    margin: 1.5rem 0;
+    padding-left: 2rem;
+}
+
+.about-body ul li,
+.about-body ol li {
+    margin-bottom: 0.75rem;
+    line-height: 1.8;
+    position: relative;
+}
+
+.about-body ul li::marker {
+    color: var(--primary);
+    font-size: 1.2em;
+}
+
+.about-body ol li {
+    counter-increment: custom-counter;
+}
+
+.about-body ol {
+    counter-reset: custom-counter;
+    list-style: none;
+}
+
+.about-body ol li::before {
+    content: counter(custom-counter);
+    position: absolute;
+    left: -2rem;
+    top: 0;
+    width: 1.5rem;
+    height: 1.5rem;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+/* Цитаты */
+.about-body blockquote {
+    position: relative;
+    margin: 2rem 0;
+    padding: 1.5rem 1.5rem 1.5rem 3rem;
+    background: var(--bg-light);
+    border-left: 4px solid var(--primary);
+    border-radius: 0 12px 12px 0;
+    font-style: italic;
+    color: var(--muted);
+}
+
+.about-body blockquote::before {
+    content: '\f10d';
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    font-style: normal;
+    position: absolute;
+    left: 1rem;
+    top: 1.5rem;
+    font-size: 1.5rem;
+    color: var(--primary);
+    opacity: 0.3;
+}
+
+/* Выделенные блоки информации */
+.info-box {
+    background: linear-gradient(135deg, #e8f4f8 0%, #d4ebf7 100%);
+    border-left: 4px solid var(--primary);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin: 2rem 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.info-box::before {
+    content: '\f05a';
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    position: absolute;
+    right: 1rem;
+    top: 1rem;
+    font-size: 3rem;
+    color: var(--primary);
+    opacity: 0.1;
+}
+
+.info-box-title {
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.info-box-content {
+    color: var(--text);
+    line-height: 1.7;
+}
+
+/* Разделитель секций */
+.section-divider {
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary) 0%, transparent 100%);
+    margin: 3rem 0;
+    border-radius: 2px;
+}
+
+/* Улучшенные заголовки внутри текста */
+.about-body h3,
+.about-body h4,
+.about-body h5 {
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+    color: var(--text);
+    position: relative;
+    padding-left: 1rem;
+}
+
+.about-body h3::before,
+.about-body h4::before,
+.about-body h5::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 70%;
+    background: linear-gradient(180deg, var(--primary) 0%, var(--primary-dark) 100%);
+    border-radius: 2px;
+}
+
+/* Подзаголовки с иконками */
+.about-body .icon-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.about-body .icon-heading i {
+    width: 2.5rem;
+    height: 2.5rem;
+    background: linear-gradient(135deg, var(--primary-light) 0%, #d0e7ff 100%);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+    font-size: 1.1rem;
+}
+
+/* Highlighted text (выделение текста маркером) */
+.highlight {
+    background: linear-gradient(180deg, transparent 50%, rgba(255, 235, 59, 0.5) 50%);
+    padding: 0 4px;
+}
+
+/* Линки внутри текста */
+.about-body a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.about-body a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--primary);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.3s ease;
+}
+
+.about-body a:hover {
+    color: var(--primary-dark);
+}
+
+.about-body a:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+/* Сноски и примечания */
+.footnote {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px dashed var(--border);
+}
+
+.footnote sup {
+    color: var(--primary);
+    font-weight: 700;
+    margin-right: 0.25rem;
+}
+
+/* Таблицы (если используются) */
+.about-body table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 2rem 0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(26, 111, 196, 0.1);
+}
+
+.about-body table thead {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: #fff;
+}
+
+.about-body table th {
+    padding: 1rem;
+    font-weight: 700;
+    text-align: left;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.about-body table td {
+    padding: 1rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.about-body table tbody tr {
+    background: #fff;
+    transition: background 0.3s ease;
+}
+
+.about-body table tbody tr:hover {
+    background: var(--bg-light);
+}
+
+.about-body table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Код блоки (если нужны) */
+.about-body code {
+    background: var(--bg-light);
+    color: var(--primary-dark);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.9em;
+    font-family: 'Courier New', monospace;
+    font-weight: 600;
+}
+
+.about-body pre {
+    background: #1e2d3d;
+    color: #e8f1fb;
+    padding: 1.5rem;
+    border-radius: 12px;
+    overflow-x: auto;
+    margin: 2rem 0;
+}
+
+.about-body pre code {
+    background: transparent;
+    color: inherit;
+    padding: 0;
+}
+
+/* Адаптивная типографика */
+@media (max-width: 991px) {
+    .about-body p {
+        font-size: 1rem;
+        text-align: left;
+    }
+    
+    .about-body p:first-of-type::first-letter {
+        font-size: 3em;
+    }
+}
+
+@media (max-width: 767px) {
+    .about-body p {
+        font-size: 0.95rem;
+        line-height: 1.75;
+    }
+    
+    .about-body p:first-of-type::first-letter {
+        font-size: 2.5em;
+        margin: 0.05em 0.08em 0 0;
+    }
+    
+    .about-body ul,
+    .about-body ol {
+        padding-left: 1.5rem;
+    }
+    
+    .info-box {
+        padding: 1.25rem;
+    }
+}
+
+/* Темная тема (опционально) */
+@media (prefers-color-scheme: dark) {
+    .about-body p {
+        color: #cbd5e0;
+    }
+    
+    .about-body strong,
+    .about-body b {
+        color: #e2e8f0;
+    }
+    
+    .about-body blockquote {
+        background: #2d3748;
+        color: #cbd5e0;
+    }
+}
+
+/* Анимация появления параграфов при скролле */
+.about-body p {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+.about-body p:nth-child(1) { animation-delay: 0.1s; }
+.about-body p:nth-child(2) { animation-delay: 0.2s; }
+.about-body p:nth-child(3) { animation-delay: 0.3s; }
+.about-body p:nth-child(4) { animation-delay: 0.4s; }
+.about-body p:nth-child(5) { animation-delay: 0.5s; }
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Отключение анимаций для пользователей с настройкой prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+    .about-body p {
+        opacity: 1;
+        transform: none;
+        animation: none;
+    }
+}

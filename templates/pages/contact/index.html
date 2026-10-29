@@ -1,0 +1,142 @@
+﻿{% extends "base.html" %}
+{% load static i18n_extras %}
+
+{% block meta_title %}{% current_lang as lang %}{% if lang == "en" %}Contact | Referans{% else %}Контакты | Referans{% endif %}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'assets/css/contact-enhanced.css' %}">
+{% endblock %}
+
+{% block content %}
+{% current_lang as lang %}
+
+{% if lang == "en" %}
+    {% include "partials/page_hero.html" with title="Contact" breadcrumbs=breadcrumbs_contact %}
+{% else %}
+    {% include "partials/page_hero.html" with title="Контакты" breadcrumbs=breadcrumbs_contact %}
+{% endif %}
+
+<section class="contact-section py-5 position-relative">
+    <div id="contact-particles-1"></div>
+    <div class="container">
+        <div class="row g-5">
+
+            <div class="col-lg-5">
+                <h3 class="fw-bold mb-4">{% if lang == "en" %}Get in Touch{% else %}Свяжитесь с нами{% endif %}</h3>
+
+                {% if info %}
+                <ul class="list-unstyled contact-info-list">
+                    <li class="contact-info-card-enhanced d-flex gap-3 mb-4">
+                        <div class="contact-info-icon text-primary fs-4"><i class="fa-solid fa-location-dot"></i></div>
+                        <div class="contact-info-content">
+                            <h6 class="fw-bold mb-1">{% if lang == "en" %}Address{% else %}Адрес{% endif %}</h6>
+                            <p class="text-muted mb-0">{% tf info "address" %}</p>
+                        </div>
+                    </li>
+                    <li class="contact-info-card-enhanced d-flex gap-3 mb-4">
+                        <div class="contact-info-icon text-primary fs-4"><i class="fa-solid fa-phone"></i></div>
+                        <div class="contact-info-content">
+                            <h6 class="fw-bold mb-1">{% if lang == "en" %}Phone{% else %}Телефон{% endif %}</h6>
+                            <p class="text-muted mb-0">
+                                <a href="tel:{{ info.phone }}" class="text-muted text-decoration-none">{{ info.phone }}</a>
+                            </p>
+                            {% if info.phone_secondary %}
+                            <p class="text-muted mb-0">
+                                <a href="tel:{{ info.phone_secondary }}" class="text-muted text-decoration-none">{{ info.phone_secondary }}</a>
+                            </p>
+                            {% endif %}
+                        </div>
+                    </li>
+                    <li class="contact-info-card-enhanced d-flex gap-3 mb-4">
+                        <div class="contact-info-icon text-primary fs-4"><i class="fa-solid fa-envelope"></i></div>
+                        <div class="contact-info-content">
+                            <h6 class="fw-bold mb-1">{% if lang == "en" %}Email{% else %}E-mail{% endif %}</h6>
+                            <p class="text-muted mb-0">
+                                <a href="mailto:{{ info.email }}" class="text-muted text-decoration-none">{{ info.email }}</a>
+                            </p>
+                        </div>
+                    </li>
+                    {% tf info "working_hours" as working_h %}
+                    {% if working_h %}
+                    <li class="contact-info-card-enhanced d-flex gap-3 mb-4">
+                        <div class="contact-info-icon text-primary fs-4"><i class="fa-solid fa-clock"></i></div>
+                        <div class="contact-info-content">
+                            <h6 class="fw-bold mb-1">{% if lang == "en" %}Working Hours{% else %}Режим работы{% endif %}</h6>
+                            <p class="text-muted mb-0">{{ working_h }}</p>
+                        </div>
+                    </li>
+                    {% endif %}
+                </ul>
+                {% endif %}
+            </div>
+
+            <div class="col-lg-7">
+                <div class="contact-form-wrapper card border-0 shadow-sm p-4 p-lg-5">
+                    <h4 class="fw-bold mb-4">{% if lang == "en" %}Send a Message{% else %}Написать нам{% endif %}</h4>
+                    <form method="post" novalidate>
+                        {% csrf_token %}
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="{{ form.full_name.id_for_label }}" class="form-label fw-semibold">
+                                    {% if lang == "en" %}Full Name{% else %}Имя и фамилия{% endif %}
+                                </label>
+                                {{ form.full_name }}
+                                {% if form.full_name.errors %}<div class="invalid-feedback d-block">{{ form.full_name.errors.0 }}</div>{% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="{{ form.email.id_for_label }}" class="form-label fw-semibold">Email</label>
+                                {{ form.email }}
+                                {% if form.email.errors %}<div class="invalid-feedback d-block">{{ form.email.errors.0 }}</div>{% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="{{ form.phone.id_for_label }}" class="form-label fw-semibold">
+                                    {% if lang == "en" %}Phone{% else %}Телефон{% endif %}
+                                </label>
+                                {{ form.phone }}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="{{ form.subject.id_for_label }}" class="form-label fw-semibold">
+                                    {% if lang == "en" %}Subject{% else %}Тема{% endif %}
+                                </label>
+                                {{ form.subject }}
+                                {% if form.subject.errors %}<div class="invalid-feedback d-block">{{ form.subject.errors.0 }}</div>{% endif %}
+                            </div>
+                            <div class="col-12">
+                                <label for="{{ form.message.id_for_label }}" class="form-label fw-semibold">
+                                    {% if lang == "en" %}Message{% else %}Сообщение{% endif %}
+                                </label>
+                                {{ form.message }}
+                                {% if form.message.errors %}<div class="invalid-feedback d-block">{{ form.message.errors.0 }}</div>{% endif %}
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-primary px-5">
+                                    <i class="fa-solid fa-paper-plane me-2"></i>
+                                    {% if lang == "en" %}Send{% else %}Отправить{% endif %}
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+
+        {% if info.google_maps_embed %}
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="contact-map-wrapper ratio ratio-21x9 rounded overflow-hidden shadow-sm position-relative">
+                    <div id="contact-particles-2"></div>
+                    {{ info.google_maps_embed|safe }}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'assets/js/contact-enhanced.js' %}"></script>
+{% endblock %}
