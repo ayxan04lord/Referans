@@ -44,7 +44,7 @@
                             {% endif %}
 
                             <div class="hero-buttons" data-swiper-parallax="0">
-                                <a href="{% url 'about:index' %}" class="btn btn-primary btn-lg hero-btn">
+                                <a href="{% if lang == 'en' %}{% url 'about_en:index' %}{% elif lang == 'ru' %}{% url 'about_ru:index' %}{% else %}{% url 'about:index' %}{% endif %}" class="btn btn-primary btn-lg hero-btn">
                                     <i class="fa-solid fa-info-circle me-2"></i>
                                     {% if lang == "en" %}About Us{% else %}О компании{% endif %}
                                 </a>
@@ -64,7 +64,7 @@
                             <h2 class="hero-subtitle">{% if lang == "en" %}Your Reliable Partner{% else %}Надёжный партнёр{% endif %}</h2>
                             <p class="hero-description">{% if lang == "en" %}Quality pharmaceutical supply and services{% else %}Качественное фармацевтическое снабжение и услуги{% endif %}</p>
                             <div class="hero-buttons">
-                                <a href="{% url 'about:index' %}" class="btn btn-primary btn-lg hero-btn">
+                                <a href="{% if lang == 'en' %}{% url 'about_en:index' %}{% elif lang == 'ru' %}{% url 'about_ru:index' %}{% else %}{% url 'about:index' %}{% endif %}" class="btn btn-primary btn-lg hero-btn">
                                     <i class="fa-solid fa-info-circle me-2"></i>
                                     {% if lang == "en" %}About Us{% else %}О компании{% endif %}
                                 </a>
@@ -140,8 +140,8 @@
                     </div>
                 </div>
 
-                <a href="{{ about.button_url }}" class="btn btn-primary mt-4 px-4">
-                    {{ about.button_text }}
+                <a href="{% if lang == 'en' %}{% url 'about_en:index' %}{% elif lang == 'ru' %}{% url 'about_ru:index' %}{% else %}{% url 'about:index' %}{% endif %}" class="btn btn-primary mt-4 px-4">
+                    {% if lang == "en" %}Learn More{% else %}Подробнее о нас{% endif %}
                     <i class="fa-solid fa-arrow-right ms-2"></i>
                 </a>
             </div>
@@ -304,7 +304,7 @@
                 <p class="section-text">
                     {% if lang == "en" %}Find answers to the most common questions here. For other questions, contact us.{% else %}Ответы на самые популярные вопросы вы найдёте здесь. По другим вопросам — свяжитесь с нами.{% endif %}
                 </p>
-                <a href="{% url 'contact:index' %}" class="btn btn-primary px-4 mt-3">
+                <a href="{% if lang == 'en' %}{% url 'contact_en:index' %}{% elif lang == 'ru' %}{% url 'contact_ru:index' %}{% else %}{% url 'contact:index' %}{% endif %}" class="btn btn-primary px-4 mt-3">
                     <i class="fa-solid fa-phone me-2"></i>{% if lang == "en" %}Contact Us{% else %}Связаться с нами{% endif %}
                 </a>
             </div>

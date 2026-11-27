@@ -70,7 +70,7 @@
                             <li>
                                 <a class="dropdown-item language-option {% if lang == 'ru' %}active{% endif %}"
                                    href="{% url 'set_language' %}?lang=ru&next={% if product_url_ru %}{{ product_url_ru|urlencode }}{% else %}{{ request.get_full_path|urlencode }}{% endif %}">
-                                    <span class="flag-icon">🇷🇺</span>
+                                    <span class="fi fi-ru flag-icon"></span>
                                     <span>Русский</span>
                                     {% if lang == "ru" %}<i class="fa-solid fa-check ms-auto text-primary"></i>{% endif %}
                                 </a>
@@ -78,7 +78,7 @@
                             <li>
                                 <a class="dropdown-item language-option {% if lang == 'en' %}active{% endif %}"
                                    href="{% url 'set_language' %}?lang=en&next={% if product_url_en %}{{ product_url_en|urlencode }}{% else %}{{ request.get_full_path|urlencode }}{% endif %}">
-                                    <span class="flag-icon">🇬🇧</span>
+                                    <span class="fi fi-gb flag-icon"></span>
                                     <span>English</span>
                                     {% if lang == "en" %}<i class="fa-solid fa-check ms-auto text-primary"></i>{% endif %}
                                 </a>

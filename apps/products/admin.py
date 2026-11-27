@@ -1,6 +1,29 @@
 from django.contrib import admin
 from unfold.admin import ModelAdmin
-from .models import Category, Product
+from .models import ProductDepartment, Category, Product
+
+
+@admin.register(ProductDepartment)
+class ProductDepartmentAdmin(ModelAdmin):
+    list_display        = ("name", "slug", "icon", "order", "is_active")
+    list_editable       = ("order", "is_active")
+    search_fields       = ("name", "name_en")
+    prepopulated_fields = {"slug": ("name_en",)}
+    fieldsets = (
+        ("🇷🇺 Русский", {
+            "fields": ("name", "description"),
+        }),
+        ("🇬🇧 English", {
+            "fields": ("name_en", "description_en"),
+            "classes": ("collapse",),
+        }),
+        ("Настройки", {
+            "fields": ("slug", "icon"),
+        }),
+        ("Статус", {
+            "fields": ("order", "is_active"),
+        }),
+    )
 
 
 @admin.register(Category)
@@ -29,8 +52,8 @@ class CategoryAdmin(ModelAdmin):
 
 @admin.register(Product)
 class ProductAdmin(ModelAdmin):
-    list_display        = ("name", "category", "dosage_form", "prescription_required", "is_active")
-    list_filter         = ("category", "prescription_required", "is_active")
+    list_display        = ("name", "department", "category", "dosage_form", "prescription_required", "is_active")
+    list_filter         = ("department", "category", "prescription_required", "is_active")
     search_fields       = ("name", "active_ingredient", "registration_number")
     prepopulated_fields = {"slug": ("name_en",), "slug_ru": ("name",)}
     fieldsets = (
@@ -42,10 +65,11 @@ class ProductAdmin(ModelAdmin):
             "classes": ("collapse",),
         }),
         ("Основная информация", {
-            "fields": ("slug", "slug_ru", "category", "image"),
+            "fields": ("slug", "slug_ru", "department", "category", "image"),
         }),
         ("Фармацевтические данные", {
-            "fields": ("active_ingredient", "dosage_form",
+            "fields": ("active_ingredient", "active_ingredient_en",
+                       "dosage_form", "dosage_form_en",
                        "prescription_required", "manufacturer",
                        "registration_number"),
         }),

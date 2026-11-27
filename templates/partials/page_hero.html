@@ -2,7 +2,11 @@
 {% current_lang as lang %}
 <section class="page-hero">
     <div class="container">
-        <h1 class="fw-bold text-white">{{ title }}</h1>
+        {% if product %}
+            <h1 class="fw-bold text-white">{% tf product "name" %}</h1>
+        {% else %}
+            <h1 class="fw-bold text-white">{{ title }}</h1>
+        {% endif %}
         {% if breadcrumbs %}
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb mb-0">
@@ -12,7 +16,9 @@
                     <a href="{{ crumb.url }}" class="breadcrumb-link">{{ crumb.label }}</a>
                 </li>
                 {% else %}
-                <li class="breadcrumb-item active">{{ crumb.label }}</li>
+                <li class="breadcrumb-item active">
+                    {% if product %}{% tf product "name" %}{% else %}{{ crumb.label }}{% endif %}
+                </li>
                 {% endif %}
                 {% endfor %}
             </ol>

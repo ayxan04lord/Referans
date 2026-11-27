@@ -8,7 +8,6 @@
 {% endblock %}
 
 {% block content %}
-
 {% current_lang as lang %}
 
 {% if lang == "en" %}
@@ -21,56 +20,48 @@
     <div class="container">
         <div class="row g-4">
 
-            {# ══════════════════════ SOL SIDEBAR ══════════════════════ #}
+            {# ═════════════════════�� SOL SIDEBAR ══════════════════════ #}
             <div class="col-lg-3">
                 <aside class="prod-sidebar">
-
                     <form method="get" id="filterForm">
+
+                        {# Axtarış #}
                         <div class="prod-search-box mb-3">
                             <i class="fa-solid fa-magnifying-glass prod-search-icon"></i>
                             <input type="text" name="q" value="{{ search_query }}"
                                    class="prod-search-input"
                                    placeholder="{% if lang == 'en' %}Search products...{% else %}Поиск продуктов...{% endif %}" />
-                            {% if active_category %}<input type="hidden" name="category" value="{{ active_category }}">{% endif %}
+                            {% if active_department %}<input type="hidden" name="dept" value="{{ active_department }}">{% endif %}
                         </div>
 
+                        {# Hamısı düyməsi #}
                         <a href="{{ url_products }}"
-                           class="prod-all-btn {% if not active_category and not search_query %}is-active{% endif %} mb-2">
+                           class="prod-all-btn {% if not active_department and not search_query %}is-active{% endif %} mb-3">
                             <span class="prod-all-icon"><i class="fa-solid fa-table-cells-large"></i></span>
                             <span class="prod-all-text">{% if lang == "en" %}All Products{% else %}Все продукты{% endif %}</span>
                         </a>
 
-                        <div class="prod-tree mb-3">
-                            {% for root in root_categories %}
-                            <div class="tree-root {% if active_category == root.slug %}root-active{% endif %}"
-                                 data-root="{{ root.pk }}">
-                                <div class="tree-root-head" role="button" tabindex="0"
-                                     data-target="tree-children-{{ root.pk }}">
-                                    <span class="tree-root-icon">
-                                        {% if root.icon %}<i class="{{ root.icon }}"></i>
-                                        {% else %}<i class="fa-solid fa-folder"></i>{% endif %}
-                                    </span>
-                                    <span class="tree-root-name">{% tf root "name" %}</span>
-                                    <span class="tree-root-arrow"><i class="fa-solid fa-chevron-down"></i></span>
-                                </div>
-                                <ul class="tree-children" id="tree-children-{{ root.pk }}">
-                                    {% for sub in root.children.all %}{% if sub.is_active %}
-                                    <li class="tree-sub-item">
-                                        <a href="?category={{ sub.slug }}"
-                                           class="tree-sub-link {% if active_category == sub.slug %}sub-active{% endif %}">
-                                            <span class="tree-sub-icon">
-                                                {% if sub.icon %}<i class="{{ sub.icon }}"></i>
-                                                {% else %}<i class="fa-solid fa-circle-dot"></i>{% endif %}
-                                            </span>
-                                            <span class="tree-sub-name">{% tf sub "name" %}</span>
-                                            <span class="tree-sub-count">{{ sub.products.count }}</span>
-                                        </a>
-                                    </li>
-                                    {% endif %}{% endfor %}
-                                </ul>
-                            </div>
+                        {# ── BÖLMƏLƏR (Departments) ── #}
+                        {% if departments %}
+                        <p class="prod-sidebar-label">
+                            {% if lang == "en" %}Departments{% else %}Отделы{% endif %}
+                        </p>
+                        <div class="prod-dept-list mb-2">
+                            {% for dept in departments %}
+                            <a href="?dept={{ dept.slug }}"
+                               class="prod-dept-btn {% if active_department == dept.slug %}is-active{% endif %}">
+                                <span class="prod-dept-icon">
+                                    {% if dept.icon %}
+                                        <i class="{{ dept.icon }}"></i>
+                                    {% else %}
+                                        <i class="fa-solid fa-stethoscope"></i>
+                                    {% endif %}
+                                </span>
+                                <span class="prod-dept-name">{% tf dept "name" %}</span>
+                            </a>
                             {% endfor %}
                         </div>
+                        {% endif %}
 
                     </form>
                 </aside>
@@ -79,23 +70,16 @@
             {# ══════════════════════ SAĞ GRID ══════════════════════ #}
             <div class="col-lg-9">
 
+                {# Grid başlığı + inline filterlər #}
                 <div class="prod-grid-header">
                     <div class="prod-grid-title-wrap">
-                        {% if active_category %}
-                            {% for root in root_categories %}
-                                {% if root.slug == active_category %}
-                                    <h5 class="prod-grid-title">
-                                        <i class="{{ root.icon }} me-2 text-primary"></i>{% tf root "name" %}
-                                    </h5>
-                                {% endif %}
-                                {% for sub in root.children.all %}
-                                    {% if sub.slug == active_category %}
-                                    <h5 class="prod-grid-title">
-                                        <i class="{{ sub.icon }} me-2 text-primary"></i>{% tf sub "name" %}
-                                    </h5>
-                                    {% endif %}
-                                {% endfor %}
-                            {% endfor %}
+                        {% if active_department %}
+                            {% for dept in departments %}{% if dept.slug == active_department %}
+                            <h5 class="prod-grid-title">
+                                {% if dept.icon %}<i class="{{ dept.icon }} me-2 text-primary"></i>{% endif %}
+                                {% tf dept "name" %}
+                            </h5>
+                            {% endif %}{% endfor %}
                         {% elif search_query %}
                             <h5 class="prod-grid-title">
                                 <i class="fa-solid fa-magnifying-glass me-2 text-primary"></i>
@@ -107,11 +91,14 @@
                                 {% if lang == "en" %}All Products{% else %}Все продукты{% endif %}
                             </h5>
                         {% endif %}
-                        <span class="prod-count-pill">{{ paginator.count }} {% if lang == "en" %}products{% else %}продуктов{% endif %}</span>
+                        <span class="prod-count-pill">
+                            {{ paginator.count }} {% if lang == "en" %}products{% else %}продуктов{% endif %}
+                        </span>
                     </div>
 
+                    {# Inline filterlər #}
                     <form method="get" id="inlineFilterForm" class="prod-inline-filters">
-                        {% if active_category %}<input type="hidden" name="category" value="{{ active_category }}">{% endif %}
+                        {% if active_department %}<input type="hidden" name="dept" value="{{ active_department }}">{% endif %}
                         {% if search_query %}<input type="hidden" name="q" value="{{ search_query }}">{% endif %}
 
                         <select name="rx" class="prod-filter-select" onchange="this.form.submit()">
@@ -135,33 +122,35 @@
                         </select>
 
                         {% if active_rx or active_form or active_sort != "name" %}
-                        <a href="?{% if active_category %}category={{ active_category }}{% endif %}"
+                        <a href="?{% if active_department %}dept={{ active_department }}{% endif %}"
                            class="prod-filter-reset" title="{% if lang == 'en' %}Reset{% else %}Сбросить{% endif %}">
                             <i class="fa-solid fa-xmark"></i>
                         </a>
                         {% endif %}
                     </form>
 
+                    {# Aktiv tag-lar #}
                     {% if active_rx or active_form %}
                     <div class="prod-active-tags mt-2">
                         {% if active_rx == "1" %}
                             <span class="prod-tag">{% if lang == "en" %}Rx Required{% else %}По рецепту{% endif %}
-                                <a href="?{% if active_category %}category={{ active_category }}&{% endif %}{% if search_query %}q={{ search_query }}&{% endif %}{% if active_form %}form={{ active_form }}&{% endif %}sort={{ active_sort }}" class="prod-tag-remove"><i class="fa-solid fa-xmark"></i></a>
+                                <a href="?{% if active_department %}dept={{ active_department }}&{% endif %}{% if search_query %}q={{ search_query }}&{% endif %}{% if active_form %}form={{ active_form }}&{% endif %}sort={{ active_sort }}" class="prod-tag-remove"><i class="fa-solid fa-xmark"></i></a>
                             </span>
                         {% elif active_rx == "0" %}
                             <span class="prod-tag">{% if lang == "en" %}OTC{% else %}Без рецепта{% endif %}
-                                <a href="?{% if active_category %}category={{ active_category }}&{% endif %}{% if search_query %}q={{ search_query }}&{% endif %}{% if active_form %}form={{ active_form }}&{% endif %}sort={{ active_sort }}" class="prod-tag-remove"><i class="fa-solid fa-xmark"></i></a>
+                                <a href="?{% if active_department %}dept={{ active_department }}&{% endif %}{% if search_query %}q={{ search_query }}&{% endif %}{% if active_form %}form={{ active_form }}&{% endif %}sort={{ active_sort }}" class="prod-tag-remove"><i class="fa-solid fa-xmark"></i></a>
                             </span>
                         {% endif %}
                         {% if active_form %}
                             <span class="prod-tag">{{ active_form }}
-                                <a href="?{% if active_category %}category={{ active_category }}&{% endif %}{% if search_query %}q={{ search_query }}&{% endif %}{% if active_rx %}rx={{ active_rx }}&{% endif %}sort={{ active_sort }}" class="prod-tag-remove"><i class="fa-solid fa-xmark"></i></a>
+                                <a href="?{% if active_department %}dept={{ active_department }}&{% endif %}{% if search_query %}q={{ search_query }}&{% endif %}{% if active_rx %}rx={{ active_rx }}&{% endif %}sort={{ active_sort }}" class="prod-tag-remove"><i class="fa-solid fa-xmark"></i></a>
                             </span>
                         {% endif %}
                     </div>
                     {% endif %}
                 </div>
 
+                {# Məhsul kartları #}
                 {% if products %}
                 <div class="row g-3 prod-grid mt-1">
                     {% for product in products %}
@@ -183,21 +172,22 @@
                                 </div>
                             </div>
                             <div class="prod-card-body">
-                                {% if product.category %}
+                                {# Kateqoriya əvəzinə bölmə göstər #}
+                                {% if product.department %}
                                     <span class="prod-card-cat">
-                                        {% if product.category.icon %}<i class="{{ product.category.icon }}"></i>{% endif %}
-                                        {% tf product.category "name" %}
+                                        {% if product.department.icon %}<i class="{{ product.department.icon }}"></i>{% else %}<i class="fa-solid fa-stethoscope"></i>{% endif %}
+                                        {% tf product.department "name" %}
                                     </span>
                                 {% endif %}
                                 <h6 class="prod-card-name">{% tf product "name" %}</h6>
                                 {% if product.active_ingredient %}
                                 <p class="prod-card-meta">
-                                    <i class="fa-solid fa-flask-vial"></i>{{ product.active_ingredient }}
+                                    <i class="fa-solid fa-flask-vial"></i>{% tf product "active_ingredient" %}
                                 </p>
                                 {% endif %}
                                 {% if product.dosage_form %}
                                 <p class="prod-card-meta">
-                                    <i class="fa-solid fa-capsules"></i>{{ product.dosage_form }}
+                                    <i class="fa-solid fa-capsules"></i>{% tf product "dosage_form" %}
                                 </p>
                                 {% endif %}
                             </div>
@@ -206,38 +196,31 @@
                     {% endfor %}
                 </div>
 
+                {# Pagination #}
                 {% if is_paginated %}
                 <nav class="prod-pagination mt-5" aria-label="{% if lang == 'en' %}Pagination{% else %}Пагинация{% endif %}">
                     <ul class="pagination justify-content-center">
                         <li class="page-item {% if not page_obj.has_previous %}disabled{% endif %}">
                             {% if page_obj.has_previous %}
-                            <a class="page-link" href="?{{ filter_params }}&page={{ page_obj.previous_page_number }}" aria-label="{% if lang == 'en' %}Previous{% else %}Предыдущая{% endif %}">
+                            <a class="page-link" href="?{{ filter_params }}&page={{ page_obj.previous_page_number }}">
                                 <i class="fa-solid fa-chevron-left"></i>
                             </a>
                             {% else %}
                             <span class="page-link"><i class="fa-solid fa-chevron-left"></i></span>
                             {% endif %}
                         </li>
-
                         {% for num in paginator.page_range %}
                             {% if page_obj.number == num %}
-                                <li class="page-item active">
-                                    <span class="page-link">{{ num }}</span>
-                                </li>
+                                <li class="page-item active"><span class="page-link">{{ num }}</span></li>
                             {% elif num == 1 or num == paginator.num_pages or num >= page_obj.number|add:"-2" and num <= page_obj.number|add:"2" %}
-                                <li class="page-item">
-                                    <a class="page-link" href="?{{ filter_params }}&page={{ num }}">{{ num }}</a>
-                                </li>
+                                <li class="page-item"><a class="page-link" href="?{{ filter_params }}&page={{ num }}">{{ num }}</a></li>
                             {% elif num == page_obj.number|add:"-3" or num == page_obj.number|add:"3" %}
-                                <li class="page-item disabled">
-                                    <span class="page-link">…</span>
-                                </li>
+                                <li class="page-item disabled"><span class="page-link">…</span></li>
                             {% endif %}
                         {% endfor %}
-
                         <li class="page-item {% if not page_obj.has_next %}disabled{% endif %}">
                             {% if page_obj.has_next %}
-                            <a class="page-link" href="?{{ filter_params }}&page={{ page_obj.next_page_number }}" aria-label="{% if lang == 'en' %}Next{% else %}Следующая{% endif %}">
+                            <a class="page-link" href="?{{ filter_params }}&page={{ page_obj.next_page_number }}">
                                 <i class="fa-solid fa-chevron-right"></i>
                             </a>
                             {% else %}
@@ -250,9 +233,7 @@
 
                 {% else %}
                 <div class="prod-empty mt-4">
-                    <div class="prod-empty-icon">
-                        <i class="fa-solid fa-box-open"></i>
-                    </div>
+                    <div class="prod-empty-icon"><i class="fa-solid fa-box-open"></i></div>
                     <h5>{% if lang == "en" %}No products found{% else %}Продукты не найдены{% endif %}</h5>
                     <p>{% if lang == "en" %}No products match your search criteria.{% else %}По вашему запросу ничего не найдено.{% endif %}</p>
                     <a href="{{ url_products }}" class="btn btn-primary mt-2">
@@ -261,9 +242,9 @@
                 </div>
                 {% endif %}
 
-            </div>
-        </div>
-    </div>
+            </div>{# /col-lg-9 #}
+        </div>{# /row #}
+    </div>{# /container #}
 </section>
 
 {% endblock %}

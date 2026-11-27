@@ -526,3 +526,179 @@
         transition-duration: 0.01ms !important;
     }
 }
+
+
+/* ══════════════════════════════════════════════
+   PRINT STYLES
+   Yalnız şəkil + məlumat cədvəli çap olunur
+   ══════════════════════════════════════════════ */
+@media print {
+
+    /* Bütün səhifə elementlərini gizlə */
+    header, footer, nav,
+    .page-hero, .breadcrumb,
+    .product-actions,
+    .btn-contact-primary,
+    .btn-back-secondary,
+    .product-category-badge,
+    .product-lead,
+    .product-actions {
+        display: none !important;
+    }
+
+    /* Səhifə boşluqları sıfırla */
+    body {
+        margin: 0;
+        padding: 0;
+        background: #fff;
+    }
+
+    .product-detail {
+        padding: 0 !important;
+    }
+
+    .container {
+        max-width: 100% !important;
+        padding: 0 !important;
+    }
+
+    /* Layout: şəkil sol, cədvəl sağ — yan-yana */
+    .row.g-5 {
+        display: flex !important;
+        flex-direction: row !important;
+        gap: 24px !important;
+        align-items: flex-start !important;
+    }
+
+    .col-lg-5,
+    .col-lg-7 {
+        width: auto !important;
+        flex: 1 !important;
+    }
+
+    /* Şəkil */
+    .product-image-wrapper {
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 12px;
+        text-align: center;
+    }
+
+    .product-detail-image {
+        max-width: 100%;
+        max-height: 240px;
+        object-fit: contain;
+    }
+
+    /* Məhsul adı */
+    .product-title {
+        font-size: 18pt;
+        margin-bottom: 12px;
+        color: #000;
+    }
+
+    /* Məlumat cədvəli */
+    .product-info-table {
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        overflow: hidden;
+    }
+
+    .info-row {
+        display: flex !important;
+        border-bottom: 1px solid #eee;
+        page-break-inside: avoid;
+    }
+
+    .info-row:last-child {
+        border-bottom: none;
+    }
+
+    .info-label {
+        background: #f5f5f5;
+        padding: 7px 12px;
+        font-weight: 600;
+        font-size: 10pt;
+        color: #333;
+        width: 180px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .info-value {
+        padding: 7px 12px;
+        font-size: 10pt;
+        color: #000;
+    }
+
+    /* Rəngli badge-lər print-də görünsün */
+    .badge-required,
+    .badge-not-required {
+        border: 1px solid #999;
+        padding: 2px 8px;
+        border-radius: 4px;
+        font-size: 9pt;
+        color: #000 !important;
+        background: transparent !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    /* Rx badge */
+    .product-rx-badge {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    /* Brauzerin avtomatik əlavə etdiyi header/footer-i gizlət */
+    @page {
+        margin: 1cm;
+        size: A4;
+    }
+
+    .prod-card-overlay,
+    .prod-card-cta {
+        display: none !important;
+    }
+
+    /* Link rəngləri — heç bir link göstərilməsin */
+    a {
+        color: #000 !important;
+        text-decoration: none !important;
+    }
+
+    a[href]::after {
+        content: none !important;
+    }
+
+    /* Description bloku — şəklin altında tam görünsün */
+    .product-description-card {
+        display: block !important;
+        margin-top: 20px !important;
+        border: 1px solid #ccc !important;
+        border-radius: 6px !important;
+        padding: 14px 16px !important;
+        page-break-inside: avoid;
+    }
+
+    .description-title {
+        font-size: 13pt !important;
+        font-weight: 700 !important;
+        color: #000 !important;
+        margin-bottom: 10px !important;
+    }
+
+    .description-content {
+        font-size: 10pt !important;
+        color: #000 !important;
+        line-height: 1.6 !important;
+    }
+
+    /* Description blokunu şəklin altına al — tam genişlik */
+    .row.mt-5 {
+        display: block !important;
+        margin-top: 20px !important;
+    }
+}

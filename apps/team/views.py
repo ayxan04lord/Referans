@@ -1,3 +1,4 @@
+from django.db.models import Count, Q
 from django.views.generic import TemplateView
 from .models import TeamMember, Department
 
@@ -7,12 +8,23 @@ class TeamView(TemplateView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context["departments"] = Department.objects.filter(
-            is_active=True
-        ).prefetch_related("members")
-        context["members"] = TeamMember.objects.filter(
-            is_active=True
-        ).select_related("department")
+
+        # Departments with active-member count annotated
+        context["departments"] = (
+            Department.objects
+            .filter(is_active=True)
+            .annotate(staff_count=Count("members", filter=Q(members__is_active=True)))
+            .order_by("order")
+        )
+
+        # Director card — first active member whose position contains "директор"
+        context["director"] = (
+            TeamMember.objects
+            .filter(is_active=True, position__icontains="директор")
+            .select_related("department")
+            .first()
+        )
+
         return context
 
 

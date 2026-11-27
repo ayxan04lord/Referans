@@ -62,7 +62,7 @@
                             <i class="fa-solid fa-flask-vial"></i>
                             <span>{% if lang == "en" %}Active Ingredient{% else %}Действующее вещество{% endif %}</span>
                         </div>
-                        <div class="info-value">{{ product.active_ingredient }}</div>
+                        <div class="info-value">{% tf product "active_ingredient" %}</div>
                     </div>
                     {% endif %}
 
@@ -72,7 +72,7 @@
                             <i class="fa-solid fa-capsules"></i>
                             <span>{% if lang == "en" %}Dosage Form{% else %}Форма выпуска{% endif %}</span>
                         </div>
-                        <div class="info-value">{{ product.dosage_form }}</div>
+                        <div class="info-value">{% tf product "dosage_form" %}</div>
                     </div>
                     {% endif %}
 
@@ -112,7 +112,7 @@
                 </div>
 
                 <div class="product-actions">
-                    <a href="{% url 'contact:index' %}" class="btn-contact-primary">
+                    <a href="{% if lang == 'en' %}{% url 'contact_en:index' %}{% elif lang == 'ru' %}{% url 'contact_ru:index' %}{% else %}{% url 'contact:index' %}{% endif %}" class="btn-contact-primary">
                         <i class="fa-solid fa-phone"></i>
                         <span>{% if lang == "en" %}Contact Us{% else %}Связаться с нами{% endif %}</span>
                     </a>

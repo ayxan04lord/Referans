@@ -156,6 +156,11 @@ a { color: inherit; transition: color var(--transition); }
     line-height: 1;
 }
 
+/* Düymənin özündəki bayraq bir az kiçik olsun */
+.lang-switcher > button .flag-icon {
+    font-size: 1.2rem;
+}
+
 .lang-check {
     margin-left: auto;
     font-size: 0.9rem;

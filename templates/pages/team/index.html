@@ -19,71 +19,100 @@
 <section class="team-page">
     <div class="container">
 
-        {% if members %}
-        <div class="team-grid">
-            {% for member in members %}
-            {% if member.is_active %}
-            <div class="team-card-wrap">
-                <div class="team-card">
-                    <div class="team-card-photo-wrap">
-                        {% if member.photo %}
-                            <img src="{{ member.photo.url }}" alt="{% tf member "full_name" %}" class="team-card-photo" />
-                        {% else %}
-                            <div class="team-card-photo-placeholder"><i class="fa-solid fa-user"></i></div>
-                        {% endif %}
-                        <div class="team-card-photo-ring"></div>
-                    </div>
-                    <div class="team-card-body">
-                        <h5 class="team-card-name">{% tf member "full_name" %}</h5>
-                        <p class="team-card-position">{% tf member "position" %}</p>
-
-                        {% tf member "bio" as member_bio %}
-                        {% if member_bio %}
-                        <p class="team-card-bio">{{ member_bio|truncatewords:18 }}</p>
-                        {% endif %}
-
-                        <div class="team-card-divider"></div>
-
-                        <div class="team-card-contacts">
-                            {% if member.email %}
-                            <a href="mailto:{{ member.email }}" class="team-contact-link" aria-label="Email">
-                                <i class="fa-solid fa-envelope"></i>
-                                <span>{{ member.email }}</span>
-                            </a>
-                            {% endif %}
-                            {% if member.phone %}
-                            <a href="tel:{{ member.phone }}" class="team-contact-link" aria-label="Phone">
-                                <i class="fa-solid fa-phone"></i>
-                                <span>{{ member.phone }}</span>
-                            </a>
-                            {% endif %}
+        {# ══════════════════ DIRECTOR ══════════════════ #}
+        {% if director %}
+        <div class="team-director-wrap mb-5">
+            <div class="team-director-card">
+                <div class="team-director-photo-wrap">
+                    {% if director.photo %}
+                        <img src="{{ director.photo.url }}"
+                             alt="{% tf director 'full_name' %}"
+                             class="team-director-photo" />
+                    {% else %}
+                        <div class="team-card-photo-placeholder">
+                            <i class="fa-solid fa-user-tie"></i>
                         </div>
+                    {% endif %}
+                </div>
+                <div class="team-director-body">
+                    <span class="team-director-badge">
+                        <i class="fa-solid fa-star me-1"></i>
+                        {% if lang == "en" %}Director{% else %}Директор{% endif %}
+                    </span>
+                    <h4 class="team-director-name">{% tf director "full_name" %}</h4>
+                    <p class="team-director-position">{% tf director "position" %}</p>
 
-                        {% if member.linkedin or member.facebook %}
-                        <div class="team-card-socials">
-                            {% if member.linkedin %}
-                            <a href="{{ member.linkedin }}" target="_blank" rel="noopener" class="team-social-btn" aria-label="LinkedIn">
-                                <i class="fa-brands fa-linkedin-in"></i>
-                            </a>
-                            {% endif %}
-                            {% if member.facebook %}
-                            <a href="{{ member.facebook }}" target="_blank" rel="noopener" class="team-social-btn" aria-label="Facebook">
-                                <i class="fa-brands fa-facebook-f"></i>
-                            </a>
-                            {% endif %}
-                        </div>
+                    {% tf director "bio" as director_bio %}
+                    {% if director_bio %}
+                    <p class="team-director-bio">{{ director_bio|truncatewords:30 }}</p>
+                    {% endif %}
+
+                    <div class="team-director-contacts mt-3">
+                        {% if director.email %}
+                        <a href="mailto:{{ director.email }}" class="team-contact-link">
+                            <i class="fa-solid fa-envelope"></i>
+                            <span>{{ director.email }}</span>
+                        </a>
+                        {% endif %}
+                        {% if director.phone %}
+                        <a href="tel:{{ director.phone }}" class="team-contact-link">
+                            <i class="fa-solid fa-phone"></i>
+                            <span>{{ director.phone }}</span>
+                        </a>
                         {% endif %}
                     </div>
                 </div>
             </div>
-            {% endif %}
+        </div>
+        {% endif %}
+
+        {# ══════════════════ DEPARTMENTS GRID ══════════════════ #}
+        {% if departments %}
+
+        <div class="team-section-title mb-4">
+            <h3>{% if lang == "en" %}Departments{% else %}Отделы{% endif %}</h3>
+            <p class="text-muted">
+                {% if lang == "en" %}
+                    Our specialists are organised into focused medical departments.
+                {% else %}
+                    Наши специалисты распределены по профильным медицинским отделам.
+                {% endif %}
+            </p>
+        </div>
+
+        <div class="dept-grid">
+            {% for dept in departments %}
+            <div class="dept-card">
+                <div class="dept-card-icon">
+                    {% if dept.icon %}
+                        <i class="{{ dept.icon }}"></i>
+                    {% else %}
+                        <i class="fa-solid fa-stethoscope"></i>
+                    {% endif %}
+                </div>
+                <div class="dept-card-body">
+                    <h5 class="dept-card-name">{% tf dept "name" %}</h5>
+
+                    {% tf dept "description" as dept_desc %}
+                    {% if dept_desc %}
+                    <p class="dept-card-desc">{{ dept_desc|truncatewords:15 }}</p>
+                    {% endif %}
+                </div>
+
+                <div class="dept-card-footer">
+                    <div class="dept-card-count">
+                        <i class="fa-solid fa-users me-2"></i>
+                        <strong>{{ dept.staff_count }}</strong>&nbsp;{% if lang == "en" %}specialist{% if dept.staff_count != 1 %}s{% endif %}{% else %}{% if dept.staff_count == 1 %}специалист{% elif dept.staff_count >= 2 and dept.staff_count <= 4 %}специалиста{% else %}специалистов{% endif %}{% endif %}
+                    </div>
+                </div>
+            </div>
             {% endfor %}
         </div>
 
         {% else %}
         <div class="team-empty">
             <i class="fa-solid fa-users-slash"></i>
-            <p>{% if lang == "en" %}No team members available.{% else %}Сотрудники не найдены.{% endif %}</p>
+            <p>{% if lang == "en" %}No departments available.{% else %}Отделы не найдены.{% endif %}</p>
         </div>
         {% endif %}
 

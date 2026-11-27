@@ -5,12 +5,24 @@ from .models import Department, TeamMember
 
 @admin.register(Department)
 class DepartmentAdmin(ModelAdmin):
-    list_display  = ("name", "order", "is_active")
-    list_editable = ("order", "is_active")
+    list_display        = ("name", "slug", "icon", "order", "is_active")
+    list_editable       = ("order", "is_active")
+    search_fields       = ("name", "name_en")
+    prepopulated_fields = {"slug": ("name_en",)}
     fieldsets = (
-        ("🇷🇺 Русский", {"fields": ("name",)}),
-        ("🇬🇧 English", {"fields": ("name_en",), "classes": ("collapse",)}),
-        ("Статус",       {"fields": ("order", "is_active")}),
+        ("🇷🇺 Русский", {
+            "fields": ("name", "description"),
+        }),
+        ("🇬🇧 English", {
+            "fields": ("name_en", "description_en"),
+            "classes": ("collapse",),
+        }),
+        ("Настройки", {
+            "fields": ("slug", "icon"),
+        }),
+        ("Статус", {
+            "fields": ("order", "is_active"),
+        }),
     )
 
 

@@ -1,18 +1,36 @@
 from django.db import models
+from django.utils.text import slugify
 from django.utils.translation import gettext_lazy as _
 from apps.core.models import TimeStampedModel, PublishableModel, OrderableModel, TranslatableMixin
 
 
 class Department(TranslatableMixin, TimeStampedModel, PublishableModel, OrderableModel):
-    """Отдел / департамент."""
+    """
+    Tibb bölməsi — Nevrologiya, Kardiologiya, Pediatriya və s.
+    Həm komanda işçiləri, həm də məhsullar bu bölməyə aid edilir.
+    """
 
     name    = models.CharField(_("Название (RU)"), max_length=150)
     name_en = models.CharField(_("Название (EN)"), max_length=150, blank=True)
+
+    slug = models.SlugField(_("Slug"), unique=True, blank=True,
+                            help_text="URL üçün avtomatik yaradılır")
+    icon = models.CharField(_("Иконка (Font Awesome)"), max_length=100, blank=True,
+                            help_text="Например: fa-solid fa-brain")
+
+    description    = models.TextField(_("Описание (RU)"), blank=True)
+    description_en = models.TextField(_("Описание (EN)"), blank=True)
 
     class Meta:
         verbose_name        = _("Отдел")
         verbose_name_plural = _("Отделы")
         ordering = ["order"]
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            base = self.name_en or self.name
+            self.slug = slugify(base) or f"dept-{self.pk or 'new'}"
+        super().save(*args, **kwargs)
 
     def __str__(self):
         return self.name

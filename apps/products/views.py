@@ -1,8 +1,7 @@
 from django.views.generic import ListView, DetailView
 from django.core.paginator import InvalidPage
 from django.http import Http404
-from django.utils.translation import get_language
-from .models import Product, Category
+from .models import Product, Category, ProductDepartment
 
 
 class ProductListView(ListView):
@@ -12,8 +11,20 @@ class ProductListView(ListView):
     paginate_by = 12
 
     def get_queryset(self):
-        qs = Product.objects.filter(is_active=True).select_related("category__parent")
+        qs = Product.objects.filter(is_active=True).select_related(
+            "department", "category__parent"
+        )
 
+        # Department filter
+        dept_slug = self.request.GET.get("dept", "").strip()
+        if dept_slug:
+            try:
+                dept = ProductDepartment.objects.get(slug=dept_slug, is_active=True)
+                qs = qs.filter(department=dept)
+            except ProductDepartment.DoesNotExist:
+                qs = qs.none()
+
+        # Category filter
         slug = self.request.GET.get("category", "").strip()
         if slug:
             try:
@@ -45,7 +56,6 @@ class ProductListView(ListView):
         return qs
 
     def paginate_queryset(self, queryset, page_size):
-        """Yanlış page dəyərini sıfırla — 404 əvəzinə 1-ci səhifəyə keç."""
         paginator = self.get_paginator(queryset, page_size)
         page_kwarg = self.page_kwarg
         page = self.kwargs.get(page_kwarg) or self.request.GET.get(page_kwarg, 1)
@@ -70,6 +80,8 @@ class ProductListView(ListView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
 
+        context["departments"] = ProductDepartment.objects.filter(is_active=True).order_by("order")
+
         context["root_categories"] = (
             Category.objects
             .filter(is_active=True, parent__isnull=True)
@@ -86,17 +98,19 @@ class ProductListView(ListView):
             .order_by("dosage_form")
         )
 
-        context["active_category"] = self.request.GET.get("category", "")
-        context["search_query"]    = self.request.GET.get("q", "")
-        context["active_rx"]       = self.request.GET.get("rx", "")
-        context["active_form"]     = self.request.GET.get("form", "")
-        context["active_sort"]     = self.request.GET.get("sort", "name")
+        context["active_department"] = self.request.GET.get("dept", "")
+        context["active_category"]   = self.request.GET.get("category", "")
+        context["search_query"]       = self.request.GET.get("q", "")
+        context["active_rx"]          = self.request.GET.get("rx", "")
+        context["active_form"]        = self.request.GET.get("form", "")
+        context["active_sort"]        = self.request.GET.get("sort", "name")
 
         params = self.request.GET.copy()
         params.pop("page", None)
         context["filter_params"] = params.urlencode()
 
         context["active_filter_count"] = sum([
+            bool(context["active_department"]),
             bool(context["active_category"]),
             bool(context["search_query"]),
             bool(context["active_rx"]),
@@ -112,17 +126,6 @@ class ProductDetailView(DetailView):
     context_object_name = "product"
 
     def get_object(self, queryset=None):
-        """
-        Look up the product by either its EN slug or its RU slug.
-
-        URL pattern: /mehsullar/<slug>/
-        The same URL namespace serves both languages (no language prefix).
-        When the active language is 'ru', product cards link using slug_ru;
-        when 'en', they link using slug (the EN slug).
-        This view accepts both so that:
-          - bookmarked / directly-typed URLs always work
-          - the language switcher can redirect back to the same path safely
-        """
         url_slug = self.kwargs.get("slug", "")
         try:
             return Product.objects.get(slug=url_slug, is_active=True)
@@ -136,7 +139,8 @@ class ProductDetailView(DetailView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         product = self.object
-        lang = (get_language() or "ru")[:2]
+        # request.LANGUAGE_CODE is set by SimpleLanguageMiddleware — always reliable
+        lang = getattr(self.request, "LANGUAGE_CODE", "ru")
 
         context["root_categories"] = (
             Category.objects
@@ -145,23 +149,17 @@ class ProductDetailView(DetailView):
             .order_by("order")
         )
 
-        # Current-language slug (used in canonical link / breadcrumb)
         context["current_slug"] = product.get_slug_for_lang(lang)
+        context["product_url_ru"] = f"/produkty/{product.slug_ru}/"
+        context["product_url_en"] = f"/products/{product.slug}/"
 
-        # Alternate-language URL — used by the language switcher so it lands
-        # on the same product page in the other language.
-        alt_lang = "en" if lang == "ru" else "ru"
-        alt_slug = product.get_slug_for_lang(alt_lang)
-        context["product_url_ru"] = f"/mehsullar/{product.slug_ru}/"
-        context["product_url_en"] = f"/mehsullar/{product.slug}/"
-
-        # Override breadcrumb: replace raw slug with the translated product name
-        products_label = "Products" if lang == "en" else "Продукты"
-        home_label = "Home" if lang == "en" else "Главная"
+        products_label  = "Products"  if lang == "en" else "Продукты"
+        home_label      = "Home"      if lang == "en" else "Главная"
+        products_url    = "/products/" if lang == "en" else "/produkty/"
         translated_name = product.name_en if (lang == "en" and product.name_en) else product.name
         context["breadcrumbs_product"] = [
-            {"label": home_label, "url": "/"},
-            {"label": products_label, "url": "/mehsullar/"},
+            {"label": home_label,     "url": "/"},
+            {"label": products_label, "url": products_url},
             {"label": translated_name},
         ]
 
