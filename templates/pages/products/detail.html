@@ -52,7 +52,7 @@
 
                 {% tf product "short_description" as short_desc %}
                 {% if short_desc %}
-                    <p class="product-lead">{{ short_desc }}</p>
+                    <p class="product-lead">{{ short_desc|safe }}</p>
                 {% endif %}
 
                 <div class="product-info-table">
@@ -133,7 +133,7 @@
                         <i class="fa-solid fa-file-lines me-2"></i>
                         {% if lang == "en" %}Full Description{% else %}Подробное описание{% endif %}
                     </h4>
-                    <div class="description-content">{{ full_desc|linebreaks }}</div>
+                    <div class="description-content">{{ full_desc|safe }}</div>
                 </div>
             </div>
         </div>

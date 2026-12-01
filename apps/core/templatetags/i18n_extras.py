@@ -28,6 +28,7 @@ _PAGE_URLS = {
     "about":    ("/o-nas/",    "/about-us/"),
     "products": ("/produkty/", "/products/"),
     "team":     ("/komanda/",  "/team/"),
+    "career":   ("/karera/",   "/career/"),
     "contact":  ("/kontakty/", "/contact/"),
 }
 

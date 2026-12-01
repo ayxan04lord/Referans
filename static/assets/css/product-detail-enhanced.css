@@ -182,6 +182,8 @@
 .info-row {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 0;
     padding: 20px 24px;
     border-bottom: 2px solid var(--border);
     transition: all 0.3s ease;
@@ -220,6 +222,7 @@
     color: var(--text);
     font-size: 0.95rem;
     min-width: 200px;
+    max-width: 240px;
     flex-shrink: 0;
 }
 
@@ -239,6 +242,9 @@
     color: var(--muted);
     font-size: 1rem;
     line-height: 1.6;
+    flex: 1;
+    min-width: 0;
+    padding-left: 8px;
 }
 
 .badge-required,
@@ -394,82 +400,257 @@
     margin-bottom: 1.5rem;
 }
 
-.description-content p:first-of-type::first-letter {
-    font-size: 3em;
-    font-weight: 800;
-    line-height: 0.85;
-    float: left;
-    margin: 0.1em 0.1em 0 0;
-    color: var(--primary);
-    font-family: Georgia, serif;
-}
-
 /* ── RESPONSIVE ────────────────────────────────────────────────── */
+
+/* Tablet landscape: 992px altı */
 @media (max-width: 991px) {
     .product-detail-image {
         max-height: 400px;
         padding: 30px;
     }
-    
+
     .product-image-placeholder {
         height: 400px;
         font-size: 5rem;
     }
-    
+
     .product-title {
         font-size: 2rem;
     }
-    
+
     .info-label {
         min-width: 160px;
     }
+
+    .product-description-card {
+        padding: 32px 28px;
+    }
 }
 
+/* Tablet portrait: 768px altı */
 @media (max-width: 767px) {
     .product-detail-image {
-        max-height: 350px;
+        max-height: 320px;
         padding: 20px;
     }
-    
+
     .product-image-placeholder {
-        height: 350px;
+        height: 320px;
         font-size: 4rem;
     }
-    
+
     .product-rx-badge {
-        top: 15px;
-        right: 15px;
+        top: 14px;
+        right: 14px;
         font-size: 1rem;
         padding: 8px 16px;
     }
-    
+
     .product-title {
         font-size: 1.6rem;
+        padding-bottom: 16px;
+        margin-bottom: 16px;
     }
-    
+
+    .product-lead {
+        font-size: 1rem;
+        margin-bottom: 24px;
+        padding-left: 14px;
+    }
+
     .info-row {
         flex-direction: column;
         align-items: flex-start;
-        gap: 10px;
-        padding: 16px 20px;
+        gap: 8px;
+        padding: 14px 18px;
     }
-    
+
+    .info-row:hover {
+        padding-left: 22px;
+    }
+
     .info-label {
         min-width: auto;
+        font-size: 0.88rem;
     }
-    
+
+    .info-value {
+        font-size: 0.95rem;
+        padding-left: 44px; /* icon genişliyi ilə hizalanır */
+    }
+
     .product-actions {
         flex-direction: column;
+        gap: 10px;
     }
-    
+
     .btn-contact-primary,
     .btn-back-secondary {
         width: 100%;
         justify-content: center;
+        padding: 14px 24px;
     }
-    
+
     .product-description-card {
-        padding: 30px 24px;
+        padding: 24px 20px;
+    }
+
+    .description-title {
+        font-size: 1.2rem;
+        margin-bottom: 16px;
+    }
+
+    .description-content {
+        font-size: 1rem;
+        line-height: 1.75;
+    }
+}
+
+/* Kiçik mobil: 576px altı */
+@media (max-width: 575px) {
+    .product-detail-image {
+        max-height: 260px;
+        padding: 16px;
+        border-radius: 16px;
+    }
+
+    .product-image-placeholder {
+        height: 240px;
+        font-size: 3rem;
+        border-radius: 16px;
+    }
+
+    .product-image-wrapper:hover .product-detail-image {
+        transform: none; /* zoom effect mobilde deaktiv */
+    }
+
+    .product-category-badge {
+        font-size: 0.78rem;
+        padding: 6px 14px;
+        margin-bottom: 14px;
+    }
+
+    .product-title {
+        font-size: 1.35rem;
+        padding-bottom: 12px;
+        margin-bottom: 12px;
+    }
+
+    .product-title::after {
+        width: 60px;
+        height: 4px;
+    }
+
+    .product-lead {
+        font-size: 0.95rem;
+        padding-left: 12px;
+        margin-bottom: 20px;
+        border-left-width: 3px;
+    }
+
+    .product-info-table {
+        border-radius: 14px;
+        margin-bottom: 20px;
+    }
+
+    .info-row {
+        padding: 12px 16px;
+        gap: 6px;
+    }
+
+    .info-label {
+        font-size: 0.84rem;
+        gap: 8px;
+    }
+
+    .info-label i {
+        width: 28px;
+        height: 28px;
+        font-size: 0.8rem;
+        border-radius: 8px;
+        flex-shrink: 0;
+    }
+
+    .info-value {
+        font-size: 0.88rem;
+        padding-left: 36px;
+    }
+
+    .badge-required,
+    .badge-not-required {
+        font-size: 0.78rem;
+        padding: 4px 12px;
+    }
+
+    .btn-contact-primary,
+    .btn-back-secondary {
+        padding: 12px 20px;
+        font-size: 0.92rem;
+        border-radius: 12px;
+        gap: 8px;
+    }
+
+    .product-description-card {
+        padding: 20px 16px;
+        border-radius: 16px;
+    }
+
+    .description-title {
+        font-size: 1.1rem;
+        margin-bottom: 12px;
+    }
+
+    .description-content {
+        font-size: 0.92rem;
+        line-height: 1.7;
+    }
+}
+
+/* Çox kiçik ekranlar: 480px altı */
+@media (max-width: 479px) {
+    .product-detail-image {
+        max-height: 220px;
+        padding: 12px;
+    }
+
+    .product-image-placeholder {
+        height: 200px;
+        font-size: 2.5rem;
+    }
+
+    .product-rx-badge {
+        top: 10px;
+        right: 10px;
+        font-size: 0.85rem;
+        padding: 6px 12px;
+    }
+
+    .product-title {
+        font-size: 1.2rem;
+    }
+
+    .product-lead {
+        font-size: 0.88rem;
+    }
+
+    .info-row {
+        padding: 10px 14px;
+    }
+
+    .info-value {
+        padding-left: 0;
+    }
+
+    .product-description-card {
+        padding: 16px 14px;
+    }
+
+    .description-title {
+        font-size: 1rem;
+    }
+
+    .description-content {
+        font-size: 0.88rem;
     }
 }
 

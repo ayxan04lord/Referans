@@ -123,3 +123,70 @@
     }
 
 }());
+
+
+/* ════════════════════════════════════════════
+   GALLERY LIGHTBOX
+════════════════════════════════════════════ */
+(function () {
+    'use strict';
+
+    const lightbox  = document.getElementById('galleryLightbox');
+    if (!lightbox) return;
+
+    const img       = document.getElementById('lightboxImg');
+    const caption   = document.getElementById('lightboxCaption');
+    const btnClose  = document.getElementById('lightboxClose');
+    const btnPrev   = document.getElementById('lightboxPrev');
+    const btnNext   = document.getElementById('lightboxNext');
+    const items     = Array.from(document.querySelectorAll('.gallery-item'));
+
+    let current = 0;
+
+    function show(index) {
+        current = (index + items.length) % items.length;
+        const item    = items[current];
+        const srcImg  = item.querySelector('img');
+        const capEl   = item.querySelector('.gallery-caption');
+
+        img.src       = srcImg.src;
+        img.alt       = srcImg.alt;
+        caption.textContent = capEl ? capEl.textContent.trim() : '';
+        lightbox.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function close() {
+        lightbox.classList.remove('is-open');
+        document.body.style.overflow = '';
+    }
+
+    items.forEach((item, i) => item.addEventListener('click', () => show(i)));
+    btnClose.addEventListener('click', close);
+    btnPrev.addEventListener('click',  () => show(current - 1));
+    btnNext.addEventListener('click',  () => show(current + 1));
+
+    // Close on backdrop click
+    lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) close();
+    });
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+        if (!lightbox.classList.contains('is-open')) return;
+        if (e.key === 'Escape')      close();
+        if (e.key === 'ArrowLeft')   show(current - 1);
+        if (e.key === 'ArrowRight')  show(current + 1);
+    });
+
+    // Touch swipe
+    let touchStartX = 0;
+    lightbox.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    lightbox.addEventListener('touchend', (e) => {
+        const diff = touchStartX - e.changedTouches[0].screenX;
+        if (Math.abs(diff) > 50) diff > 0 ? show(current + 1) : show(current - 1);
+    });
+
+})();

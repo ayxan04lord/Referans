@@ -120,23 +120,23 @@
                     <span class="section-badge">{{ about_badge }}</span>
                 {% endif %}
                 <h2 class="section-title">{% tf about "title" %}</h2>
-                <p class="section-text">{% tf about "body" %}</p>
+                <p class="section-text">{% tf about "body" as about_body %}{{ about_body|safe }}</p>
 
                 <div class="about-stats-row">
                     <div class="about-stat">
-                        <i class="fa-solid fa-flask-vial text-primary fs-4 mb-2"></i>
-                        <strong>500+</strong>
-                        <span>{% if lang == "en" %}Products{% else %}Продуктов{% endif %}</span>
+                        <i class="fa-solid fa-calendar-days text-primary fs-4 mb-2"></i>
+                        <strong>2018</strong>
+                        <span>{% if lang == "en" %}Founded{% else %}Год основания{% endif %}</span>
                     </div>
                     <div class="about-stat">
-                        <i class="fa-solid fa-hospital text-primary fs-4 mb-2"></i>
-                        <strong>200+</strong>
-                        <span>{% if lang == "en" %}Partners{% else %}Партнёров{% endif %}</span>
+                        <i class="fa-solid fa-users text-primary fs-4 mb-2"></i>
+                        <strong>40+</strong>
+                        <span>{% if lang == "en" %}Employees{% else %}Сотрудников{% endif %}</span>
                     </div>
                     <div class="about-stat">
-                        <i class="fa-solid fa-user-doctor text-primary fs-4 mb-2"></i>
-                        <strong>1000+</strong>
-                        <span>{% if lang == "en" %}Clients{% else %}Клиентов{% endif %}</span>
+                        <i class="fa-solid fa-earth-europe text-primary fs-4 mb-2"></i>
+                        <strong>6</strong>
+                        <span>{% if lang == "en" %}Countries{% else %}Стран{% endif %}</span>
                     </div>
                 </div>
 
@@ -158,9 +158,9 @@
     <div class="container">
         <div class="section-head text-center mb-5">
             <span class="section-badge">{% if lang == "en" %}Our Advantages{% else %}Наши преимущества{% endif %}</span>
-            <h2 class="section-title">{% if lang == "en" %}Why Referans?{% else %}Почему Referans?{% endif %}</h2>
+            <h2 class="section-title">{% if lang == "en" %}Why Ravshanafarma?{% else %}Почему «Равшанфарма»?{% endif %}</h2>
             <p class="section-subtitle">
-                {% if lang == "en" %}Reasons to be your reliable partner in the pharmaceutical sector{% else %}Причины быть вашим надёжным партнёром в фармацевтическом секторе{% endif %}
+                {% if lang == "en" %}Reasons to choose us as your reliable partner in the pharmaceutical sector{% else %}Причины выбрать нас надёжным партнёром в фармацевтическом секторе{% endif %}
             </p>
         </div>
         <div class="row g-4">
@@ -171,7 +171,7 @@
                         <i class="{{ item.icon }}"></i>
                     </div>
                     <h5 class="why-title">{% tf item "title" %}</h5>
-                    <p class="why-text">{% tf item "description" %}</p>
+                    <p class="why-text">{% tf item "description" as item_desc %}{{ item_desc|safe }}</p>
                 </div>
             </div>
             {% endfor %}
@@ -327,7 +327,7 @@
                              class="accordion-collapse collapse {% if forloop.first %}show{% endif %}"
                              data-bs-parent="#faqAccordion">
                             <div class="accordion-body faq-answer">
-                                {% tf faq "answer" as faq_answer %}{{ faq_answer|linebreaks }}
+                                {% tf faq "answer" as faq_answer %}{{ faq_answer|safe }}
                             </div>
                         </div>
                     </div>

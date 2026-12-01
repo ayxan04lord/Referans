@@ -7,6 +7,7 @@ _PREFIXES = {
         "about":    "/o-nas/",
         "products": "/produkty/",
         "team":     "/komanda/",
+        "career":   "/karera/",
         "contact":  "/kontakty/",
     },
     "en": {
@@ -14,6 +15,7 @@ _PREFIXES = {
         "about":    "/about-us/",
         "products": "/products/",
         "team":     "/team/",
+        "career":   "/career/",
         "contact":  "/contact/",
     },
 }
@@ -44,12 +46,14 @@ def breadcrumbs(request):
         contact_label  = "Contact"
         products_label = "Products"
         team_label     = "Team"
+        career_label   = "Career"
     else:
         home_label     = "Главная"
         about_label    = "О компании"
         contact_label  = "Контакты"
         products_label = "Продукты"
         team_label     = "Команда"
+        career_label   = "Карьера"
 
     home = {"label": home_label, "url": "/"}
 
@@ -62,6 +66,7 @@ def breadcrumbs(request):
         "breadcrumbs_contact":  [home, {"label": contact_label}],
         "breadcrumbs_products": [home, {"label": products_label}],
         "breadcrumbs_team":     [home, {"label": team_label}],
+        "breadcrumbs_career":   [home, {"label": career_label}],
         # Product detail breadcrumb — last item label is overridden by the view
         # with the translated product name; URL here is for the "Products" crumb.
         "breadcrumbs_product": [
@@ -73,6 +78,7 @@ def breadcrumbs(request):
         "url_about":    _p(lang, "about"),
         "url_products": _p(lang, "products"),
         "url_team":     _p(lang, "team"),
+        "url_career":   _p(lang, "career"),
         "url_contact":  _p(lang, "contact"),
     }
 

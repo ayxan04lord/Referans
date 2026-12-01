@@ -46,6 +46,10 @@
                            href="{% page_url 'team' %}">{% if lang == "en" %}Team{% else %}Команда{% endif %}</a>
                     </li>
                     <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.namespace in 'career career_ru career_en' %}active{% endif %}"
+                           href="{% page_url 'career' %}">{% if lang == "en" %}Career{% else %}Карьера{% endif %}</a>
+                    </li>
+                    <li class="nav-item">
                         <a class="nav-link {% if request.resolver_match.namespace in 'contact contact_ru contact_en' %}active{% endif %}"
                            href="{% page_url 'contact' %}">{% if lang == "en" %}Contact{% else %}Контакты{% endif %}</a>
                     </li>

@@ -69,3 +69,20 @@ class TeamMember(TranslatableMixin, TimeStampedModel, PublishableModel, Orderabl
 
     def __str__(self):
         return f"{self.full_name} — {self.position}"
+
+
+class GalleryPhoto(TranslatableMixin, TimeStampedModel, PublishableModel, OrderableModel):
+    """Фотографии галереи компании на странице команды."""
+
+    image = models.ImageField(_("Фото"), upload_to="team/gallery/")
+
+    caption    = models.CharField(_("Подпись (RU)"), max_length=200, blank=True)
+    caption_en = models.CharField(_("Подпись (EN)"), max_length=200, blank=True)
+
+    class Meta:
+        verbose_name        = _("Фото галереи")
+        verbose_name_plural = _("Галерея")
+        ordering = ["order"]
+
+    def __str__(self):
+        return self.caption or f"Photo #{self.pk}"

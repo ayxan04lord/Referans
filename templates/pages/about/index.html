@@ -28,7 +28,7 @@
             <div class="col-lg-6 order-lg-1 order-2">
                 <div class="about-content">
                     <h2 class="fw-bold mb-4">{% tf page "title" %}</h2>
-                    <div class="about-body text-muted">{% tf page "body" as page_body %}{{ page_body|linebreaks }}</div>
+                    <div class="about-body text-muted">{% tf page "body" as page_body %}{{ page_body|safe }}</div>
                 </div>
             </div>
             {% if page.image %}
@@ -78,7 +78,7 @@
                 <div class="mission-vision-card">
                     <div class="mission-vision-icon"><i class="fa-solid fa-bullseye"></i></div>
                     <h4 class="mission-vision-title">{% if lang == "en" %}Our Mission{% else %}Наша миссия{% endif %}</h4>
-                    <p class="mission-vision-text mb-0">{{ mission_text }}</p>
+                    <p class="mission-vision-text mb-0">{{ mission_text|safe }}</p>
                     <div class="decorative-line top-right"></div>
                     <div class="decorative-line bottom-left"></div>
                 </div>
@@ -89,7 +89,7 @@
                 <div class="mission-vision-card">
                     <div class="mission-vision-icon"><i class="fa-solid fa-eye"></i></div>
                     <h4 class="mission-vision-title">{% if lang == "en" %}Our Vision{% else %}Наше видение{% endif %}</h4>
-                    <p class="mission-vision-text mb-0">{{ vision_text }}</p>
+                    <p class="mission-vision-text mb-0">{{ vision_text|safe }}</p>
                     <div class="decorative-line top-right"></div>
                     <div class="decorative-line bottom-left"></div>
                 </div>

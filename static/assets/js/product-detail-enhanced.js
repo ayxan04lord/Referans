@@ -276,72 +276,6 @@
     }
 
     // ═══════════════════════════════════════════════════════════
-    // SCROLL TO DESCRIPTION
-    // ═══════════════════════════════════════════════════════════
-    
-    function setupScrollToDescription() {
-        const descCard = document.querySelector('.product-description-card');
-        if (!descCard) return;
-        
-        // Добавляем кнопку "Читать подробнее"
-        const leadText = document.querySelector('.product-lead');
-        if (!leadText) return;
-        
-        const readMoreBtn = document.createElement('button');
-        readMoreBtn.innerHTML = '<i class="fa-solid fa-arrow-down me-2"></i>' + t('Подробнее', 'Read more');
-        readMoreBtn.style.cssText = `
-            display: inline-flex;
-            align-items: center;
-            margin-top: 10px;
-            padding: 8px 20px;
-            background: var(--primary-light);
-            color: var(--primary);
-            border: 2px solid rgba(26, 111, 196, .2);
-            border-radius: 50px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        `;
-        
-        readMoreBtn.addEventListener('mouseenter', () => {
-            readMoreBtn.style.background = 'var(--primary)';
-            readMoreBtn.style.color = '#fff';
-        });
-        
-        readMoreBtn.addEventListener('mouseleave', () => {
-            readMoreBtn.style.background = 'var(--primary-light)';
-            readMoreBtn.style.color = 'var(--primary)';
-        });
-        
-        readMoreBtn.addEventListener('click', () => {
-            descCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        });
-        
-        leadText.after(readMoreBtn);
-    }
-
-    // ═══════════════════════════════════════════════════════════
-    // PRINT BUTTON
-    // ═══════════════════════════════════════════════════════════
-    
-    function setupPrintButton() {
-        const actions = document.querySelector('.product-actions');
-        if (!actions) return;
-        
-        const printBtn = document.createElement('button');
-        printBtn.innerHTML = '<i class="fa-solid fa-print"></i><span>' + t('Распечатать', 'Print') + '</span>';
-        printBtn.className = 'btn-back-secondary';
-        printBtn.style.background = '#fff';
-        
-        printBtn.addEventListener('click', () => {
-            window.print();
-        });
-        
-        actions.appendChild(printBtn);
-    }
-
-    // ═══════════════════════════════════════════════════════════
     // ИНИЦИАЛИЗАЦИЯ
     // ═══════════════════════════════════════════════════════════
     
@@ -357,8 +291,6 @@
         setupInfoRowsAnimation();
         setupRippleEffect();
         setupCopyRegistration();
-        setupScrollToDescription();
-        setupPrintButton();
         
         console.log('✨ Product detail enhancements loaded');
     }

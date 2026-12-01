@@ -25,6 +25,9 @@ from apps.core.views import set_language
 urlpatterns = [
     path("admin/", admin.site.urls),
 
+    # CKEditor
+    path("ckeditor/", include("ckeditor_uploader.urls")),
+
     # Language switcher
     path("set-lang/", set_language, name="set_language"),
 
@@ -50,6 +53,11 @@ urlpatterns = [
     path("elaqe/",       include("apps.contact.urls",  namespace="contact")),  # AZ original
     path("kontakty/",    include(("apps.contact.urls",  "contact"),  namespace="contact_ru")),  # RU
     path("contact/",     include(("apps.contact.urls",  "contact"),  namespace="contact_en")),  # EN
+
+    # ── Career ──
+    path("karyera/",     include("apps.career.urls",   namespace="career")),       # AZ original
+    path("karera/",      include(("apps.career.urls",  "career"),   namespace="career_ru")),   # RU
+    path("career/",      include(("apps.career.urls",  "career"),   namespace="career_en")),   # EN
 ]
 
 if settings.DEBUG:

@@ -1,5 +1,6 @@
 from django.db import models
 from django.utils.translation import gettext_lazy as _
+from ckeditor.fields import RichTextField
 from apps.core.models import TimeStampedModel, PublishableModel, OrderableModel, TranslatableMixin
 from apps.core.seo import SEOMixin
 
@@ -10,17 +11,17 @@ class AboutPage(TranslatableMixin, SEOMixin, TimeStampedModel):
     title    = models.CharField(_("Заголовок (RU)"), max_length=200)
     title_en = models.CharField(_("Заголовок (EN)"), max_length=200, blank=True)
 
-    body    = models.TextField(_("Основной текст (RU)"))
-    body_en = models.TextField(_("Основной текст (EN)"), blank=True)
+    body    = RichTextField(_("Основной текст (RU)"), config_name="default")
+    body_en = RichTextField(_("Основной текст (EN)"), blank=True, config_name="default")
 
     image        = models.ImageField(_("Изображение"), upload_to="about/", blank=True)
     founded_year = models.PositiveIntegerField(_("Год основания"), null=True, blank=True)
 
-    mission    = models.TextField(_("Миссия (RU)"), blank=True)
-    mission_en = models.TextField(_("Миссия (EN)"), blank=True)
+    mission    = RichTextField(_("Миссия (RU)"), blank=True, config_name="default")
+    mission_en = RichTextField(_("Миссия (EN)"), blank=True, config_name="default")
 
-    vision    = models.TextField(_("Видение (RU)"), blank=True)
-    vision_en = models.TextField(_("Видение (EN)"), blank=True)
+    vision    = RichTextField(_("Видение (RU)"), blank=True, config_name="default")
+    vision_en = RichTextField(_("Видение (EN)"), blank=True, config_name="default")
 
     class Meta:
         verbose_name        = _("Страница 'О нас'")

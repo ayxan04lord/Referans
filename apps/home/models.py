@@ -1,5 +1,6 @@
 from django.db import models
 from django.utils.translation import gettext_lazy as _
+from ckeditor.fields import RichTextField
 from apps.core.models import TimeStampedModel, PublishableModel, OrderableModel, TranslatableMixin
 
 
@@ -39,8 +40,8 @@ class AboutSection(TranslatableMixin, TimeStampedModel):
     title    = models.CharField(_("Заголовок (RU)"), max_length=200)
     title_en = models.CharField(_("Заголовок (EN)"), max_length=200, blank=True)
 
-    body    = models.TextField(_("Текст (RU)"))
-    body_en = models.TextField(_("Текст (EN)"), blank=True)
+    body    = RichTextField(_("Текст (RU)"), config_name="default")
+    body_en = RichTextField(_("Текст (EN)"), blank=True, config_name="default")
 
     image        = models.ImageField(_("Изображение"), upload_to="home/about/", blank=True)
     founded_year = models.PositiveIntegerField(_("Год основания"), null=True, blank=True)
@@ -68,8 +69,8 @@ class WhyUsItem(TranslatableMixin, TimeStampedModel, PublishableModel, Orderable
     title    = models.CharField(_("Заголовок (RU)"), max_length=150)
     title_en = models.CharField(_("Заголовок (EN)"), max_length=150, blank=True)
 
-    description    = models.TextField(_("Описание (RU)"))
-    description_en = models.TextField(_("Описание (EN)"), blank=True)
+    description    = RichTextField(_("Описание (RU)"), config_name="basic")
+    description_en = RichTextField(_("Описание (EN)"), blank=True, config_name="basic")
 
     class Meta:
         verbose_name        = _("Преимущество")
@@ -129,8 +130,8 @@ class FAQItem(TranslatableMixin, TimeStampedModel, PublishableModel, OrderableMo
     question    = models.CharField(_("Вопрос (RU)"), max_length=300)
     question_en = models.CharField(_("Вопрос (EN)"), max_length=300, blank=True)
 
-    answer    = models.TextField(_("Ответ (RU)"))
-    answer_en = models.TextField(_("Ответ (EN)"), blank=True)
+    answer    = RichTextField(_("Ответ (RU)"), config_name="basic")
+    answer_en = RichTextField(_("Ответ (EN)"), blank=True, config_name="basic")
 
     class Meta:
         verbose_name        = _("FAQ")

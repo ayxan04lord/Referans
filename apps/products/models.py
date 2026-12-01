@@ -1,6 +1,7 @@
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 from django.utils.text import slugify
+from ckeditor.fields import RichTextField
 from apps.core.models import TimeStampedModel, PublishableModel, OrderableModel, TranslatableMixin
 from apps.core.seo import SEOMixin
 
@@ -128,11 +129,11 @@ class Product(TranslatableMixin, SEOMixin, TimeStampedModel, PublishableModel):
                                help_text=_("Авто-генерируется из русского названия."))
     image = models.ImageField(_("Изображение"), upload_to="products/", blank=True)
 
-    short_description    = models.TextField(_("Краткое описание (RU)"), blank=True)
-    short_description_en = models.TextField(_("Краткое описание (EN)"), blank=True)
+    short_description    = RichTextField(_("Краткое описание (RU)"), blank=True, config_name="basic")
+    short_description_en = RichTextField(_("Краткое описание (EN)"), blank=True, config_name="basic")
 
-    description    = models.TextField(_("Полное описание (RU)"), blank=True)
-    description_en = models.TextField(_("Полное описание (EN)"), blank=True)
+    description    = RichTextField(_("Полное описание (RU)"), blank=True, config_name="default")
+    description_en = RichTextField(_("Полное описание (EN)"), blank=True, config_name="default")
 
     active_ingredient     = models.CharField(_("Действующее вещество (RU)"), max_length=255, blank=True)
     active_ingredient_en  = models.CharField(_("Active Ingredient (EN)"), max_length=255, blank=True)

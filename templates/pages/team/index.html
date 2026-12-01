@@ -119,6 +119,59 @@
     </div>
 </section>
 
+{% if gallery_photos %}
+<section class="gallery-section section-pad">
+    <div class="container">
+
+        <div class="gallery-head text-center mb-5">
+            <span class="section-badge">
+                <i class="fa-solid fa-images me-2"></i>
+                {% if lang == "en" %}Gallery{% else %}Галерея{% endif %}
+            </span>
+            <h2 class="section-title">
+                {% if lang == "en" %}Company Photos{% else %}Фотографии компании{% endif %}
+            </h2>
+        </div>
+
+        <div class="gallery-grid">
+            {% for photo in gallery_photos %}
+            <div class="gallery-item" data-index="{{ forloop.counter0 }}">
+                <img src="{{ photo.image.url }}"
+                     alt="{% if lang == 'en' and photo.caption_en %}{{ photo.caption_en }}{% elif photo.caption %}{{ photo.caption }}{% else %}{% if lang == 'en' %}Company photo{% else %}Фото компании{% endif %}{% endif %}"
+                     loading="lazy" />
+                <div class="gallery-item-overlay">
+                    <i class="fa-solid fa-magnifying-glass-plus"></i>
+                    {% if lang == "en" and photo.caption_en %}
+                        <span class="gallery-caption">{{ photo.caption_en }}</span>
+                    {% elif photo.caption %}
+                        <span class="gallery-caption">{{ photo.caption }}</span>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+    </div>
+</section>
+
+{# ── Lightbox ── #}
+<div class="gallery-lightbox" id="galleryLightbox">
+    <button class="lightbox-close" id="lightboxClose" aria-label="{% if lang == 'en' %}Close{% else %}Закрыть{% endif %}">
+        <i class="fa-solid fa-xmark"></i>
+    </button>
+    <button class="lightbox-prev" id="lightboxPrev" aria-label="{% if lang == 'en' %}Previous{% else %}Назад{% endif %}">
+        <i class="fa-solid fa-chevron-left"></i>
+    </button>
+    <button class="lightbox-next" id="lightboxNext" aria-label="{% if lang == 'en' %}Next{% else %}Вперёд{% endif %}">
+        <i class="fa-solid fa-chevron-right"></i>
+    </button>
+    <div class="lightbox-content">
+        <img src="" alt="" id="lightboxImg" />
+        <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+</div>
+{% endif %}
+
 {% endblock %}
 
 {% block extra_js %}

@@ -296,6 +296,11 @@
     // PRODUCT COUNT ANIMATION
     // ═══════════════════════════════════════════════════════════
     
+    function getLang() {
+        const match = document.cookie.match(/(?:^|;\s*)django_language=([^;]+)/);
+        return match ? match[1] : 'ru';
+    }
+
     function animateProductCount() {
         const countPill = document.querySelector('.prod-count-pill');
         if (!countPill) return;
@@ -304,6 +309,9 @@
         const match = text.match(/\d+/);
         if (!match) return;
         
+        const lang = getLang();
+        const label = lang === 'en' ? 'products' : 'продуктов';
+
         const targetNumber = parseInt(match[0]);
         const duration = 1000;
         const startTime = performance.now();
@@ -314,7 +322,7 @@
             const easeProgress = 1 - Math.pow(1 - progress, 3);
             const current = Math.floor(easeProgress * targetNumber);
             
-            countPill.textContent = `${current} məhsul`;
+            countPill.textContent = `${current} ${label}`;
             
             if (progress < 1) {
                 requestAnimationFrame(update);

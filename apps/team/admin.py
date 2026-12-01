@@ -1,6 +1,6 @@
 from django.contrib import admin
 from unfold.admin import ModelAdmin
-from .models import Department, TeamMember
+from .models import Department, TeamMember, GalleryPhoto
 
 
 @admin.register(Department)
@@ -49,6 +49,23 @@ class TeamMemberAdmin(ModelAdmin):
         ("Социальные сети", {
             "fields": ("linkedin", "facebook"),
             "classes": ("collapse",),
+        }),
+        ("Статус", {
+            "fields": ("order", "is_active"),
+        }),
+    )
+
+
+@admin.register(GalleryPhoto)
+class GalleryPhotoAdmin(ModelAdmin):
+    list_display  = ("__str__", "order", "is_active")
+    list_editable = ("order", "is_active")
+    fieldsets = (
+        ("Фото", {
+            "fields": ("image",),
+        }),
+        ("Подписи", {
+            "fields": ("caption", "caption_en"),
         }),
         ("Статус", {
             "fields": ("order", "is_active"),

@@ -29,7 +29,10 @@ DJANGO_APPS = [
     "django.contrib.sitemaps",
 ]
 
-THIRD_PARTY_APPS = []
+THIRD_PARTY_APPS = [
+    "ckeditor",
+    "ckeditor_uploader",
+]
 
 LOCAL_APPS = [
     "apps.core",
@@ -37,6 +40,7 @@ LOCAL_APPS = [
     "apps.about",
     "apps.products",
     "apps.team",
+    "apps.career",
     "apps.contact",
 ]
 
@@ -110,12 +114,51 @@ EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="noreply@referans.az")
 
 # ══════════════════════════════════════════════════════════════
+# CKEDITOR
+# ══════════════════════════════════════════════════════════════
+
+CKEDITOR_UPLOAD_PATH = "uploads/ckeditor/"
+CKEDITOR_IMAGE_BACKEND = "pillow"
+
+CKEDITOR_CONFIGS = {
+    "default": {
+        "toolbar": "Custom",
+        "toolbar_Custom": [
+            ["Bold", "Italic", "Underline", "Strike"],
+            ["NumberedList", "BulletedList", "-", "Outdent", "Indent"],
+            ["JustifyLeft", "JustifyCenter", "JustifyRight"],
+            ["Link", "Unlink"],
+            ["Image", "Table", "HorizontalRule"],
+            ["Styles", "Format", "Font", "FontSize"],
+            ["TextColor", "BGColor"],
+            ["Maximize", "-", "Source"],
+        ],
+        "height": 300,
+        "width": "100%",
+        "removePlugins": "stylesheetparser",
+        "allowedContent": True,
+        "extraPlugins": "justify,colorbutton,font",
+    },
+    "basic": {
+        "toolbar": "Basic",
+        "toolbar_Basic": [
+            ["Bold", "Italic", "Underline"],
+            ["NumberedList", "BulletedList"],
+            ["Link", "Unlink"],
+            ["Maximize"],
+        ],
+        "height": 200,
+        "width": "100%",
+    },
+}
+
+# ══════════════════════════════════════════════════════════════
 # UNFOLD ADMIN CONFIGURATION
 # ══════════════════════════════════════════════════════════════
 
 UNFOLD = {
-    "SITE_TITLE": "Referans Admin",
-    "SITE_HEADER": "Referans Dərman Şirkəti",
+    "SITE_TITLE": "Ravshan Pharma Admin",
+    "SITE_HEADER": "Ravshan Pharma",
     "SITE_URL": "/",
     "SITE_ICON": {
         "light": lambda request: static("assets/images/logo.svg"),
@@ -161,12 +204,12 @@ UNFOLD = {
             ],
             "items": [
                 {
-                    "title": _("Ana Səhifə"),
+                    "title": _("Главная страница"),
                     "icon": "home",
                     "link": lambda request: "/",
                 },
                 {
-                    "title": _("Parametrlər"),
+                    "title": _("Настройки"),
                     "icon": "settings",
                     "link": "/admin/core/sitesettings/",
                 },
@@ -186,13 +229,13 @@ def dashboard_callback(request, context):
     context.update({
         "navigation": [
             {
-                "title": _("Ana Səhifə"),
+                "title": _("Главная страница"),
                 "link": "/",
                 "icon": "home",
             },
             {
-                "title": _("Məhsullar"),
-                "link": "/mehsullar/",
+                "title": _("Продукты"),
+                "link": "/products/",
                 "icon": "inventory_2",
             },
             {

@@ -767,12 +767,20 @@
 }
 
 /* ── RESPONSIVE ────────────────────────────────────────────────── */
+
+/* Tablet landscape: 992px altı */
 @media (max-width: 991px) {
     .prod-sidebar {
         position: static;
-        margin-bottom: 30px;
+        margin-bottom: 24px;
     }
-    
+
+    .prod-dept-list {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
     .prod-grid-title {
         font-size: 1.1rem;
     }
@@ -780,24 +788,192 @@
     .products-page.section-pad {
         padding: 40px 0 30px !important;
     }
+
+    .prod-grid-header {
+        margin-bottom: 16px;
+    }
 }
 
+/* Tablet portrait: 768px altı */
 @media (max-width: 767px) {
+    .products-page.section-pad {
+        padding: 28px 0 20px !important;
+    }
+
+    .prod-dept-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .prod-grid-title-wrap {
+        flex-direction: row;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .prod-grid-title {
+        font-size: 1rem;
+    }
+
+    .prod-count-pill {
+        font-size: 0.75rem;
+        padding: 4px 12px;
+    }
+
     .prod-inline-filters {
-        flex-direction: column;
-        align-items: stretch;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        align-items: center;
     }
-    
-    .prod-filter-select {
-        width: 100%;
+
+    .prod-filter-reset {
+        grid-column: span 2;
+        justify-self: start;
     }
-    
+
     .prod-card-thumb {
         height: 180px;
     }
 
+    /* Hover animasyonunu mobilde deaktiv et */
+    .prod-card:hover {
+        transform: translateY(-4px) rotate(0deg);
+    }
+
+    .prod-pagination .page-link {
+        width: 36px;
+        height: 36px;
+        font-size: 0.82rem;
+        border-radius: 10px !important;
+    }
+}
+
+/* Kiçik mobil: 576px altı */
+@media (max-width: 575px) {
     .products-page.section-pad {
-        padding: 30px 0 25px !important;
+        padding: 20px 0 16px !important;
+    }
+
+    .prod-dept-list {
+        grid-template-columns: 1fr;
+    }
+
+    .prod-dept-btn,
+    .prod-all-btn {
+        padding: 11px 14px;
+        font-size: 0.85rem;
+        border-radius: 12px;
+    }
+
+    .prod-dept-icon,
+    .prod-all-icon {
+        width: 30px;
+        height: 30px;
+        font-size: 0.85rem;
+        border-radius: 8px;
+    }
+
+    .prod-search-input {
+        padding: 11px 16px 11px 40px;
+        font-size: 0.85rem;
+        border-radius: 12px;
+    }
+
+    .prod-grid-title-wrap {
+        gap: 6px;
+        flex-wrap: wrap;
+    }
+
+    .prod-grid-title {
+        font-size: 0.95rem;
+        width: 100%;
+    }
+
+    .prod-inline-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .prod-filter-reset {
+        grid-column: span 1;
+    }
+
+    .prod-filter-select {
+        font-size: 0.85rem;
+        padding: 9px 36px 9px 14px;
+        border-radius: 10px;
+    }
+
+    .prod-card-thumb {
+        height: 160px;
+    }
+
+    .prod-card-body {
+        padding: 14px 16px 16px;
+    }
+
+    .prod-card-name {
+        font-size: 0.92rem;
+        min-height: auto;
+    }
+
+    .prod-card-meta {
+        font-size: 0.78rem;
+    }
+
+    .prod-pagination {
+        margin-top: 20px;
+    }
+
+    .prod-pagination .pagination {
+        gap: 4px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .prod-pagination .page-link {
+        width: 34px;
+        height: 34px;
+        font-size: 0.8rem;
+        border-radius: 8px !important;
+    }
+
+    .prod-empty {
+        padding: 40px 16px;
+    }
+
+    .prod-empty-icon {
+        width: 72px;
+        height: 72px;
+        font-size: 1.8rem;
+    }
+}
+
+/* Çox kiçik ekranlar: 480px altı */
+@media (max-width: 479px) {
+    .prod-card-thumb {
+        height: 140px;
+    }
+
+    .prod-card-placeholder {
+        font-size: 2.5rem;
+    }
+
+    .prod-card-cat {
+        font-size: 0.7rem;
+    }
+
+    .prod-card-name {
+        font-size: 0.88rem;
+        margin-bottom: 8px;
+    }
+
+    .prod-active-tags {
+        gap: 6px;
+    }
+
+    .prod-tag {
+        font-size: 0.78rem;
+        padding: 5px 10px;
     }
 }
 

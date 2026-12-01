@@ -1,6 +1,6 @@
 from django.db.models import Count, Q
 from django.views.generic import TemplateView
-from .models import TeamMember, Department
+from .models import TeamMember, Department, GalleryPhoto
 
 
 class TeamView(TemplateView):
@@ -24,6 +24,9 @@ class TeamView(TemplateView):
             .select_related("department")
             .first()
         )
+
+        # Gallery photos
+        context["gallery_photos"] = GalleryPhoto.objects.filter(is_active=True).order_by("order")
 
         return context
 

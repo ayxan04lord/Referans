@@ -1,0 +1,336 @@
+{% extends "base.html" %}
+{% load static i18n_extras %}
+
+{% block meta_title %}{% current_lang as lang %}{% if lang == "en" %}Career | Ravshan Pharma{% else %}Карьера | Ravshan Pharma{% endif %}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'assets/css/career-enhanced.css' %}">
+{% endblock %}
+
+{% block content %}
+{% current_lang as lang %}
+
+{% if lang == "en" %}
+    {% include "partials/page_hero.html" with title="Career" breadcrumbs=breadcrumbs_career %}
+{% else %}
+    {% include "partials/page_hero.html" with title="Карьера" breadcrumbs=breadcrumbs_career %}
+{% endif %}
+
+
+<section class="career-intro section-pad">
+    <div class="container">
+        <div class="row justify-content-center text-center">
+            <div class="col-lg-8">
+                <span class="section-badge">
+                    <i class="fa-solid fa-briefcase me-2"></i>
+                    {% if lang == "en" %}Join Our Team{% else %}Присоединяйтесь к нашей команде{% endif %}
+                </span>
+                <h2 class="section-title mt-3">
+                    {% if lang == "en" %}Build Your Career with Ravshan Pharma{% else %}Развивайте карьеру вместе с «Равшанфарма»{% endif %}
+                </h2>
+                <p class="section-text">
+                    {% if lang == "en" %}
+                        We are a growing pharmaceutical company looking for dedicated professionals.
+                        If you are passionate about healthcare and want to make a difference — we'd love to hear from you.
+                    {% else %}
+                        Мы — развивающаяся фармацевтическая компания, которая ищет целеустремлённых специалистов.
+                        Если вы увлечены здравоохранением и хотите вносить вклад в общее дело — мы рады вас видеть.
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section class="career-vacancies section-pad bg-light" id="vacancies">
+    <div class="container">
+
+        <div class="section-head text-center mb-5">
+            <span class="section-badge">
+                {% if lang == "en" %}Open Positions{% else %}Открытые вакансии{% endif %}
+            </span>
+            <h2 class="section-title mt-2">
+                {% if lang == "en" %}Current Vacancies{% else %}Актуальные вакансии{% endif %}
+            </h2>
+        </div>
+
+        {% if vacancies %}
+        <div class="vacancy-list">
+            {% for vacancy in vacancies %}
+            <div class="vacancy-card" id="vacancy-{{ vacancy.pk }}">
+                <div class="vacancy-card-header">
+                    <div class="vacancy-card-info">
+                        <h3 class="vacancy-title">{% tf vacancy "title" %}</h3>
+                        <div class="vacancy-meta">
+                            {% tf vacancy "location" as vac_location %}
+                            {% if vac_location %}
+                            <span class="vacancy-meta-item">
+                                <i class="fa-solid fa-location-dot"></i>
+                                {{ vac_location }}
+                            </span>
+                            {% endif %}
+                            {% tf vacancy "employment_type" as vac_type %}
+                            {% if vac_type %}
+                            <span class="vacancy-meta-item">
+                                <i class="fa-solid fa-clock"></i>
+                                {{ vac_type }}
+                            </span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <button class="vacancy-toggle-btn" data-vacancy="{{ vacancy.pk }}" aria-expanded="false">
+                        <span>{% if lang == "en" %}Details{% else %}Подробнее{% endif %}</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                </div>
+
+                <div class="vacancy-card-body" id="vacancy-body-{{ vacancy.pk }}">
+                    {% tf vacancy "description" as vac_desc %}
+                    {% if vac_desc %}
+                    <div class="vacancy-section">
+                        <h5 class="vacancy-section-title">
+                            <i class="fa-solid fa-file-lines me-2"></i>
+                            {% if lang == "en" %}Description{% else %}Описание{% endif %}
+                        </h5>
+                        <div class="vacancy-text">{{ vac_desc|safe }}</div>
+                    </div>
+                    {% endif %}
+
+                    {% tf vacancy "requirements" as vac_req %}
+                    {% if vac_req %}
+                    <div class="vacancy-section">
+                        <h5 class="vacancy-section-title">
+                            <i class="fa-solid fa-list-check me-2"></i>
+                            {% if lang == "en" %}Requirements{% else %}Требования{% endif %}
+                        </h5>
+                        <div class="vacancy-text">{{ vac_req|safe }}</div>
+                    </div>
+                    {% endif %}
+
+                    <div class="vacancy-apply-wrap">
+                        <button class="btn-apply-open"
+                                data-vacancy-id="{{ vacancy.pk }}"
+                                data-vacancy-title="{% tf vacancy 'title' %}">
+                            <i class="fa-solid fa-paper-plane me-2"></i>
+                            {% if lang == "en" %}Apply Now{% else %}Откликнуться{% endif %}
+                        </button>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        {% else %}
+        {# No vacancies — general application CTA #}
+        <div class="career-empty">
+            <div class="career-empty-icon">
+                <i class="fa-solid fa-briefcase"></i>
+            </div>
+            <h4>{% if lang == "en" %}No open vacancies at the moment{% else %}На данный момент открытых вакансий нет{% endif %}</h4>
+            <p>{% if lang == "en" %}We are always happy to receive your CV for future opportunities.{% else %}Мы всегда рады получить ваше резюме для рассмотрения в будущем.{% endif %}</p>
+            <button class="btn-apply-open mt-3"
+                    data-vacancy-id=""
+                    data-vacancy-title="{% if lang == 'en' %}General Application{% else %}Общая заявка{% endif %}">
+                <i class="fa-solid fa-paper-plane me-2"></i>
+                {% if lang == "en" %}Send CV{% else %}Отправить резюме{% endif %}
+            </button>
+        </div>
+        {% endif %}
+
+    </div>
+</section>
+
+<div class="career-modal-overlay" id="careerModalOverlay">
+    <div class="career-modal" id="careerModal" role="dialog" aria-modal="true"
+         aria-label="{% if lang == 'en' %}Job Application{% else %}Заявка на вакансию{% endif %}">
+
+        <button class="career-modal-close" id="careerModalClose" aria-label="{% if lang == 'en' %}Close{% else %}Закрыть{% endif %}">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        {# Success state #}
+        <div class="career-success" id="careerSuccess" style="display:none;">
+            <div class="career-success-icon">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h3 class="career-success-title">
+                {% if lang == "en" %}Application Submitted!{% else %}Заявка отправлена!{% endif %}
+            </h3>
+            <p class="career-success-text" id="careerSuccessText"></p>
+            <button class="btn-career-secondary" id="careerSuccessClose">
+                {% if lang == "en" %}Close{% else %}Закрыть{% endif %}
+            </button>
+        </div>
+
+        {# Form state #}
+        <div id="careerFormWrap">
+            <div class="career-modal-header">
+                <div class="career-modal-icon">
+                    <i class="fa-solid fa-briefcase"></i>
+                </div>
+                <div>
+                    <h3 class="career-modal-title">
+                        {% if lang == "en" %}Apply for Position{% else %}Откликнуться на вакансию{% endif %}
+                    </h3>
+                    <p class="career-modal-subtitle" id="careerModalVacancyName"></p>
+                </div>
+            </div>
+
+            <form id="careerForm" novalidate enctype="multipart/form-data">
+                {% csrf_token %}
+                {{ form.vacancy }}
+
+                {# General error #}
+                <div class="career-alert career-alert-error" id="careerGeneralError" style="display:none;"></div>
+
+                {# Row 1: First + Last name #}
+                <div class="career-form-row">
+                    <div class="career-field">
+                        <label class="career-label career-required">
+                            {% if lang == "en" %}First Name{% else %}Имя{% endif %}
+                        </label>
+                        {{ form.first_name }}
+                        <span class="career-error" id="err-first_name"></span>
+                    </div>
+                    <div class="career-field">
+                        <label class="career-label career-required">
+                            {% if lang == "en" %}Last Name{% else %}Фамилия{% endif %}
+                        </label>
+                        {{ form.last_name }}
+                        <span class="career-error" id="err-last_name"></span>
+                    </div>
+                </div>
+
+                {# Row 2: Email + Phone #}
+                <div class="career-form-row">
+                    <div class="career-field">
+                        <label class="career-label career-required">
+                            {% if lang == "en" %}Email Address{% else %}Электронная почта{% endif %}
+                        </label>
+                        {{ form.email }}
+                        <span class="career-error" id="err-email"></span>
+                    </div>
+                    <div class="career-field">
+                        <label class="career-label career-required">
+                            {% if lang == "en" %}Phone Number{% else %}Номер телефона{% endif %}
+                        </label>
+                        {{ form.phone }}
+                        <span class="career-error" id="err-phone"></span>
+                    </div>
+                </div>
+
+                {# Row 3: City + Education #}
+                <div class="career-form-row">
+                    <div class="career-field">
+                        <label class="career-label">
+                            {% if lang == "en" %}City of Residence{% else %}Город проживания{% endif %}
+                        </label>
+                        {{ form.city }}
+                        <span class="career-error" id="err-city"></span>
+                    </div>
+                    <div class="career-field">
+                        <label class="career-label">
+                            {% if lang == "en" %}Education{% else %}Образование{% endif %}
+                        </label>
+                        {{ form.education }}
+                        <span class="career-error" id="err-education"></span>
+                    </div>
+                </div>
+
+                {# Cover letter #}
+                <div class="career-field">
+                    <label class="career-label">
+                        {% if lang == "en" %}Cover Letter{% else %}Сопроводительное письмо{% endif %}
+                    </label>
+                    {{ form.cover_letter }}
+                    <span class="career-error" id="err-cover_letter"></span>
+                </div>
+
+                {# CV Upload #}
+                <div class="career-field">
+                    <label class="career-label career-required">
+                        {% if lang == "en" %}Resume (CV){% else %}Резюме (CV){% endif %}
+                    </label>
+                    <div class="career-dropzone" id="careerDropzone">
+                        <div class="career-dropzone-idle" id="dropzoneIdle">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                            <p class="career-dropzone-text">
+                                {% if lang == "en" %}
+                                    Drag & Drop your CV here or <span class="career-dropzone-link">browse</span>
+                                {% else %}
+                                    Перетащите резюме сюда или <span class="career-dropzone-link">выберите файл</span>
+                                {% endif %}
+                            </p>
+                            <p class="career-dropzone-hint">PDF, DOC, DOCX — {% if lang == "en" %}max 5 MB{% else %}не более 5 МБ{% endif %}</p>
+                        </div>
+                        <div class="career-dropzone-selected" id="dropzoneSelected" style="display:none;">
+                            <i class="fa-solid fa-file-lines career-file-icon"></i>
+                            <span class="career-file-name" id="selectedFileName"></span>
+                            <button type="button" class="career-file-remove" id="removeFile" aria-label="{% if lang == 'en' %}Remove file{% else %}Удалить файл{% endif %}">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+                        {{ form.cv_file }}
+                    </div>
+                    <span class="career-error" id="err-cv_file"></span>
+                </div>
+
+                {# Consent #}
+                <div class="career-consent">
+                    <label class="career-consent-label">
+                        <input type="checkbox" name="consent" id="consentCheck" class="career-consent-input">
+                        <span class="career-consent-text">
+                            {% if lang == "en" %}
+                                I agree to the processing of my personal data
+                            {% else %}
+                                Я согласен(а) на обработку персональных данных
+                            {% endif %}
+                        </span>
+                    </label>
+                    <span class="career-error" id="err-consent"></span>
+                </div>
+
+                {# Submit #}
+                <div class="career-form-footer">
+                    <button type="submit" class="btn-career-submit" id="careerSubmitBtn">
+                        <span class="btn-submit-text">
+                            <i class="fa-solid fa-paper-plane me-2"></i>
+                            {% if lang == "en" %}Submit Application{% else %}Отправить заявку{% endif %}
+                        </span>
+                        <span class="btn-submit-loading" style="display:none;">
+                            <i class="fa-solid fa-spinner fa-spin me-2"></i>
+                            {% if lang == "en" %}Sending...{% else %}Отправка...{% endif %}
+                        </span>
+                    </button>
+                </div>
+
+            </form>
+        </div>
+
+    </div>
+</div>
+
+{# JS config #}
+<script>
+    window.CAREER_CONFIG = {
+        applyUrl: "{% url 'career:apply' %}",
+        lang: "{{ lang }}",
+        i18n: {
+            fileRemoved:    "{% if lang == 'en' %}File removed{% else %}Файл удалён{% endif %}",
+            invalidExt:     "{% if lang == 'en' %}Only PDF, DOC, DOCX files are allowed.{% else %}Допустимы только файлы PDF, DOC, DOCX.{% endif %}",
+            tooLarge:       "{% if lang == 'en' %}File size must not exceed 5 MB.{% else %}Размер файла не должен превышать 5 МБ.{% endif %}",
+            required:       "{% if lang == 'en' %}This field is required.{% else %}Это поле обязательно.{% endif %}",
+            invalidEmail:   "{% if lang == 'en' %}Enter a valid email address.{% else %}Введите корректный e-mail.{% endif %}",
+            invalidPhone:   "{% if lang == 'en' %}Enter a valid phone number.{% else %}Введите корректный номер телефона.{% endif %}",
+            consentRequired:"{% if lang == 'en' %}You must agree to the processing of personal data.{% else %}Необходимо согласие на обработку персональных данных.{% endif %}",
+            cvRequired:     "{% if lang == 'en' %}Please upload your CV.{% else %}Пожалуйста, загрузите резюме.{% endif %}",
+        }
+    };
+</script>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'assets/js/career-enhanced.js' %}"></script>
+{% endblock %}
