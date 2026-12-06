@@ -31,16 +31,10 @@
     <meta name="author" content="{{ site_settings.site_name|default:'Referans' }}" />
 
     {# ══════════════════ CANONICAL & HREFLANG ══════════════════ #}
-    {#
-       canonical: child template sets {% block canonical_url %}https://referans.tj/{{ endblock %}
-       hreflang:  child template sets {% block hreflang_ru %} and {% block hreflang_en %}
-       Defaults point to home so the base is always valid.
-    #}
-    <link rel="canonical" href="{% block canonical_url %}{% endblock %}" />
+    {# child template: {% block canonical_url %}https://referans.tj/{% endblock %} #}
+    {% block canonical_url_tag %}<link rel="canonical" href="{% block canonical_url %}{% endblock %}" />{% endblock %}
 
-    {% block hreflang %}
-    {# Each page overrides this block to provide language-alternate links. #}
-    {% endblock %}
+    {% block hreflang %}{% endblock %}
 
     {# ══════════════════ OPEN GRAPH ══════════════════ #}
     {% block og_tags %}
@@ -50,12 +44,10 @@
     <meta property="og:description" content="{% block og_description %}{% if lang == 'en' %}{{ site_settings.site_description_en|default:"Referans — reliable pharmaceutical supplier." }}{% else %}{{ site_settings.site_description|default:"Referans — надёжный фармацевтический поставщик." }}{% endif %}{% endblock %}" />
     <meta property="og:url"         content="{% block og_url %}{{ request.build_absolute_uri }}{% endblock %}" />
     <meta property="og:locale"      content="{% if lang == 'en' %}en_US{% else %}ru_RU{% endif %}" />
+    <meta property="og:image"       content="{% block og_image %}{% if site_settings.og_image %}{{ request.scheme }}://{{ request.get_host }}{{ site_settings.og_image.url }}{% endif %}{% endblock %}" />
     {% if site_settings.og_image %}
-    <meta property="og:image"       content="{% block og_image %}{{ request.scheme }}://{{ request.get_host }}{{ site_settings.og_image.url }}{% endblock %}" />
     <meta property="og:image:width"  content="1200" />
     <meta property="og:image:height" content="630" />
-    {% else %}
-    <meta property="og:image"       content="{% block og_image %}{% endblock %}" />
     {% endif %}
     {% endblock og_tags %}
 
