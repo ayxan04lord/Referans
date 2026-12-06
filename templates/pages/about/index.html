@@ -5,7 +5,16 @@
     {% current_lang as lang %}
     {% if page.meta_title %}{{ page.meta_title }}{% elif lang == "en" %}About Us | Referans{% else %}О компании | Referans{% endif %}
 {% endblock %}
-{% block meta_description %}{% if page.meta_description %}{{ page.meta_description }}{% endif %}{% endblock %}
+{% block meta_description %}{% current_lang as lang %}{% if page.meta_description %}{{ page.meta_description }}{% elif lang == "en" %}Learn about Referans — a leading pharmaceutical distribution company in Tajikistan.{% else %}Узнайте о компании Referans — ведущем фармацевтическом дистрибьюторе в Таджикистане.{% endif %}{% endblock %}
+
+{% block canonical_url %}{{ request.scheme }}://{{ request.get_host }}{% url 'about:index' %}{% endblock %}
+
+{% block hreflang %}
+{% current_lang as lang %}
+<link rel="alternate" hreflang="ru" href="{{ request.scheme }}://{{ request.get_host }}/o-nas/" />
+<link rel="alternate" hreflang="en" href="{{ request.scheme }}://{{ request.get_host }}/about-us/" />
+<link rel="alternate" hreflang="x-default" href="{{ request.scheme }}://{{ request.get_host }}/o-nas/" />
+{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'assets/css/about-enhanced.css' %}">

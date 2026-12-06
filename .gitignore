@@ -58,6 +58,10 @@ staticfiles/
 *.bak
 *.orig
 
+# ── Logs ─────────────────────────────────────────────
+logs/*.log
+!logs/.gitkeep
+
 # ── OS ───────────────────────────────────────────────
 .DS_Store
 Thumbs.db

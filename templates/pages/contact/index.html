@@ -3,6 +3,16 @@
 
 {% block meta_title %}{% current_lang as lang %}{% if lang == "en" %}Contact | Referans{% else %}Контакты | Referans{% endif %}{% endblock %}
 
+{% block meta_description %}{% current_lang as lang %}{% if lang == "en" %}Contact Referans — get in touch with our pharmaceutical team in Tajikistan.{% else %}Свяжитесь с Referans — фармацевтическая компания в Таджикистане.{% endif %}{% endblock %}
+
+{% block canonical_url %}{{ request.scheme }}://{{ request.get_host }}{% url 'contact:index' %}{% endblock %}
+
+{% block hreflang %}
+<link rel="alternate" hreflang="ru" href="{{ request.scheme }}://{{ request.get_host }}/kontakty/" />
+<link rel="alternate" hreflang="en" href="{{ request.scheme }}://{{ request.get_host }}/contact/" />
+<link rel="alternate" hreflang="x-default" href="{{ request.scheme }}://{{ request.get_host }}/kontakty/" />
+{% endblock %}
+
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'assets/css/contact-enhanced.css' %}">
 {% endblock %}

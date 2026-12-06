@@ -1,5 +1,6 @@
-from django.http import HttpResponseRedirect
+from django.http import HttpResponseRedirect, HttpResponse
 from django.conf import settings
+from django.views import View
 
 SUPPORTED = {"ru", "en"}
 COOKIE    = getattr(settings, "LANGUAGE_COOKIE_NAME", "django_language")
@@ -91,3 +92,47 @@ def set_language(request):
         samesite="Lax",
     )
     return response
+
+
+# ---------------------------------------------------------------------------
+# robots.txt
+# ---------------------------------------------------------------------------
+
+class RobotsView(View):
+    """
+    /robots.txt
+    Production-da crawling-ə tam icazə verir, admin/media/static-i bağlayır.
+    Development-da bütün saytı bağlayır ki, test sayt indekslənməsin.
+    """
+
+    def get(self, request, *args, **kwargs):
+        debug = getattr(settings, "DEBUG", True)
+        host  = request.build_absolute_uri("/").rstrip("/")
+
+        if debug:
+            # Dev mühitdə heç nəyə icazə vermə
+            content = "User-agent: *\nDisallow: /\n"
+        else:
+            content = (
+                "User-agent: *\n"
+                "Allow: /\n"
+                "\n"
+                # Admin paneli — heç bir axtarış robotuna açma
+                "Disallow: /admin/\n"
+                "Disallow: /ckeditor/\n"
+                "Disallow: /set-lang/\n"
+                # Media/static — indekslənməyə dəyməz
+                "Disallow: /media/uploads/\n"
+                "Disallow: /static/\n"
+                "\n"
+                # AZ URL variantları — bunlar canonical deyil, duplicate content risk
+                "Disallow: /haqqimizda/\n"
+                "Disallow: /mehsullar/\n"
+                "Disallow: /ishciler/\n"
+                "Disallow: /elaqe/\n"
+                "Disallow: /karyera/\n"
+                "\n"
+                f"Sitemap: {host}/sitemap.xml\n"
+            )
+
+        return HttpResponse(content, content_type="text/plain; charset=utf-8")

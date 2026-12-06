@@ -1,7 +1,17 @@
 {% extends "base.html" %}
 {% load static i18n_extras %}
 
-{% block meta_title %}{% current_lang as lang %}{% if lang == "en" %}Career | Ravshan Pharma{% else %}Карьера | Ravshan Pharma{% endif %}{% endblock %}
+{% block meta_title %}{% current_lang as lang %}{% if lang == "en" %}Career | Referans{% else %}Карьера | Referans{% endif %}{% endblock %}
+
+{% block meta_description %}{% current_lang as lang %}{% if lang == "en" %}Join the Referans team — view open vacancies at our pharmaceutical company in Tajikistan.{% else %}Присоединяйтесь к команде Referans — открытые вакансии фармацевтической компании в Таджикистане.{% endif %}{% endblock %}
+
+{% block canonical_url %}{{ request.scheme }}://{{ request.get_host }}{% url 'career:index' %}{% endblock %}
+
+{% block hreflang %}
+<link rel="alternate" hreflang="ru" href="{{ request.scheme }}://{{ request.get_host }}/karera/" />
+<link rel="alternate" hreflang="en" href="{{ request.scheme }}://{{ request.get_host }}/career/" />
+<link rel="alternate" hreflang="x-default" href="{{ request.scheme }}://{{ request.get_host }}/karera/" />
+{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'assets/css/career-enhanced.css' %}">

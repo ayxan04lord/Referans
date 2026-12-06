@@ -1,20 +1,91 @@
 {% extends "base.html" %}
-{% load i18n_extras %}
+{% load static i18n_extras %}
 
 {% block meta_title %}{% current_lang as lang %}{% if lang == "en" %}Page Not Found | Referans{% else %}Страница не найдена | Referans{% endif %}{% endblock %}
+{% block meta_robots %}noindex, nofollow{% endblock %}
 
 {% block content %}
 {% current_lang as lang %}
-<section class="error-page py-5 text-center">
-    <div class="container py-5">
-        <div class="display-1 fw-bold text-primary mb-3">404</div>
-        <h2 class="fw-bold mb-3">{% if lang == "en" %}Page not found{% else %}Страница не найдена{% endif %}</h2>
-        <p class="text-muted mb-4">
-            {% if lang == "en" %}The page you are looking for does not exist or has been moved.{% else %}Запрашиваемая страница не существует или была перемещена.{% endif %}
-        </p>
-        <a href="{% url 'home:index' %}" class="btn btn-primary px-5">
-            <i class="fa-solid fa-house me-2"></i>{% if lang == "en" %}Go to Home{% else %}На главную{% endif %}
-        </a>
+
+<section class="error-page d-flex align-items-center justify-content-center"
+         style="min-height: 70vh; padding: 80px 0;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-6 col-md-8 text-center">
+
+                {# Large 404 number #}
+                <div class="error-code" style="
+                    font-size: clamp(6rem, 20vw, 10rem);
+                    font-weight: 800;
+                    line-height: 1;
+                    color: var(--bs-primary, #1a6fc4);
+                    opacity: 0.15;
+                    user-select: none;
+                    margin-bottom: -1rem;
+                ">404</div>
+
+                {# Icon #}
+                <div class="mb-4" style="font-size: 3rem; color: var(--bs-primary, #1a6fc4);">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+
+                <h1 class="fw-bold mb-3" style="font-size: 1.8rem;">
+                    {% if lang == "en" %}
+                        Page Not Found
+                    {% else %}
+                        Страница не найдена
+                    {% endif %}
+                </h1>
+
+                <p class="text-muted mb-4" style="font-size: 1.05rem; line-height: 1.7;">
+                    {% if lang == "en" %}
+                        The page you are looking for may have been moved, deleted,
+                        or never existed. Please check the URL or use the navigation below.
+                    {% else %}
+                        Страница, которую вы ищете, возможно, была перемещена, удалена
+                        или никогда не существовала. Проверьте URL или воспользуйтесь навигацией ниже.
+                    {% endif %}
+                </p>
+
+                {# Action buttons #}
+                <div class="d-flex flex-wrap gap-3 justify-content-center mb-5">
+                    <a href="/" class="btn btn-primary btn-lg px-4">
+                        <i class="fa-solid fa-house me-2"></i>
+                        {% if lang == "en" %}Go to Home{% else %}На главную{% endif %}
+                    </a>
+                    <a href="{% page_url 'products' %}" class="btn btn-outline-primary btn-lg px-4">
+                        <i class="fa-solid fa-pills me-2"></i>
+                        {% if lang == "en" %}View Products{% else %}Продукты{% endif %}
+                    </a>
+                    <a href="{% page_url 'contact' %}" class="btn btn-outline-secondary btn-lg px-4">
+                        <i class="fa-solid fa-envelope me-2"></i>
+                        {% if lang == "en" %}Contact Us{% else %}Контакты{% endif %}
+                    </a>
+                </div>
+
+                {# Quick navigation links #}
+                <div class="border-top pt-4">
+                    <p class="text-muted small mb-2">
+                        {% if lang == "en" %}Quick links:{% else %}Быстрые ссылки:{% endif %}
+                    </p>
+                    <div class="d-flex flex-wrap gap-3 justify-content-center">
+                        <a href="{% page_url 'about' %}" class="text-decoration-none text-muted small">
+                            {% if lang == "en" %}About Us{% else %}О компании{% endif %}
+                        </a>
+                        <span class="text-muted">·</span>
+                        <a href="{% page_url 'team' %}" class="text-decoration-none text-muted small">
+                            {% if lang == "en" %}Team{% else %}Команда{% endif %}
+                        </a>
+                        <span class="text-muted">·</span>
+                        <a href="{% page_url 'career' %}" class="text-decoration-none text-muted small">
+                            {% if lang == "en" %}Career{% else %}Карьера{% endif %}
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
     </div>
 </section>
+
 {% endblock %}

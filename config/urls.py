@@ -17,7 +17,10 @@ from django.contrib import admin
 from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
-from apps.core.views import set_language
+from django.contrib.sitemaps.views import sitemap
+
+from apps.core.views import set_language, RobotsView
+from apps.core.sitemaps import sitemaps
 
 # ── shared include() calls (created once, reused for each prefix) ──
 # Django requires a fresh include() per path(), so we use string references.
@@ -30,6 +33,15 @@ urlpatterns = [
 
     # Language switcher
     path("set-lang/", set_language, name="set_language"),
+
+    # SEO — robots.txt & sitemap.xml
+    path("robots.txt", RobotsView.as_view(), name="robots_txt"),
+    path(
+        "sitemap.xml",
+        sitemap,
+        {"sitemaps": sitemaps},
+        name="django.contrib.sitemaps.views.sitemap",
+    ),
 
     # ── Home (same URL for all languages) ──
     path("", include("apps.home.urls", namespace="home")),
@@ -63,3 +75,8 @@ urlpatterns = [
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
     urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
+
+# ── Custom error handlers ──
+handler404 = "apps.core.error_views.handler404"
+handler500 = "apps.core.error_views.handler500"
+handler403 = "apps.core.error_views.handler403"

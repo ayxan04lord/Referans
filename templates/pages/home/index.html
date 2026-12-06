@@ -3,7 +3,19 @@
 
 {% current_lang as lang %}
 
-{% block meta_title %}{% if lang == "en" %}Home | Referans{% else %}Главная | Referans{% endif %}{% endblock %}
+{% block meta_title %}{% if lang == "en" %}Referans — Pharmaceutical Supplier in Tajikistan{% else %}Referans — Фармацевтический поставщик в Таджикистане{% endif %}{% endblock %}
+
+{% block meta_description %}{% if lang == "en" %}Referans is a trusted pharmaceutical distribution company in Tajikistan. Quality medicines, reliable supply.{% else %}Referans — надёжная фармацевтическая дистрибьюторская компания в Таджикистане. Качественные лекарства, стабильные поставки.{% endif %}{% endblock %}
+
+{% block meta_keywords %}{% if lang == "en" %}referans, referans tajikistan, pharmaceutical supplier tajikistan, medicine tajikistan{% else %}referans, referans таджикистан, referans tacikistan, фармацевтика таджикистан, лекарства таджикистан{% endif %}{% endblock %}
+
+{% block canonical_url %}{{ request.scheme }}://{{ request.get_host }}/{% endblock %}
+
+{% block hreflang %}
+<link rel="alternate" hreflang="ru" href="{{ request.scheme }}://{{ request.get_host }}/" />
+<link rel="alternate" hreflang="en" href="{{ request.scheme }}://{{ request.get_host }}/" />
+<link rel="alternate" hreflang="x-default" href="{{ request.scheme }}://{{ request.get_host }}/" />
+{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'assets/css/home-enhanced.css' %}">

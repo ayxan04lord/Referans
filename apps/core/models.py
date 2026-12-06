@@ -125,7 +125,13 @@ class SiteSettings(models.Model):
     linkedin_url = models.URLField(_("LinkedIn"), blank=True)
     youtube_url = models.URLField(_("YouTube"), blank=True)
     
-    # SEO
+    # SEO / Open Graph
+    og_image = models.ImageField(
+        _("OG Image (Open Graph)"),
+        upload_to="site/",
+        blank=True,
+        help_text=_("Social media paylaşım şəkli. Tövsiyə: 1200×630px. PNG/JPG.")
+    )
     meta_keywords = models.TextField(
         _("META Keywords"),
         blank=True,
