@@ -62,6 +62,13 @@ staticfiles/
 logs/*.log
 !logs/.gitkeep
 
+# ── Fixtures ──────────────────────────────────────────
+# Media backup git-ə getməsin (çox böyük olar)
+fixtures/backup_media/
+fixtures/archive/
+# Amma DB JSON-u git-ə getsin
+!fixtures/backup_db.json
+
 # ── OS ───────────────────────────────────────────────
 .DS_Store
 Thumbs.db

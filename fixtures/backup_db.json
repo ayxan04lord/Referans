@@ -1,0 +1,9 @@
+[
+{
+  "model": "core.sitesettings",
+  "pk": 1,
+  "fields": {
+    "logo": "site/logo.jpeg",
+    "logo_dark": "site/logo_TBmdyD0.jpeg",
+    "favicon": "site/logo_Mp3856u.jpeg",
+    "site_name": 
